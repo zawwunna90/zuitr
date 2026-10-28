@@ -4,7 +4,7 @@ CREATE USER zuitr WITH PASSWORD 'zuitr';
 \c zuitr
 
 CREATE TABLE guitar (
-    guitar_id bigint GENERATED ALWAYS AS IDENTITY,
+    guitar_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     brand text NOT NULL, -- FENDER, GIBSON, IBANEZ, ESP, etc.
     model text NOT NULL, -- Telecaster, Les Paul, Stratocaster, SG, etc.
     handedness text NOT NULL, -- RIGHT, LEFT
@@ -35,40 +35,35 @@ CREATE TABLE guitar (
     -- price_eur numeric NOT NULL, -- 1000, 1500, etc.
     upgrade_route text, -- upgrade route is always available for every guitar but it should be called modding for high end guitar which already used best of industrial standard and do not need to upgrade normally
     created_at timestamp DEFAULT CURRENT_TIMESTAMP,
-    updated_at timestamp DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (guitar_id)
+    updated_at timestamp DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE question (
-    question_id bigint GENERATED ALWAYS AS IDENTITY,
+    question_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     code text unique NOT NULL, -- S1, A1, B5 and the rest
     question_text text NOT NULL, -- the question as the buyer reads it
     help_text text, -- the help text as the buyer reads it
     min_depth text NOT NULL, -- plain, standard or technical: the lowest setting at which it appears
     requires_ownership boolean NOT NULL, -- true for the two questions only guitar owners see
-    trigger_question_id int , -- set for a follow-up, such as the amplifier question
-    trigger_option_id int, -- set for a follow-up, such as the amplifier question
+    trigger_question_id bigint REFERENCES question (question_id) ON DELETE SET NULL , -- set for a follow-up, such as the amplifier question
+    trigger_option_id bigint REFERENCES option (option_id) ON DELETE SET NULL, -- set for a follow-up, such as the amplifier question
     input_type text NOT NULL, -- text, number, boolean, date, etc.
-    sort_order int NOT NULL, -- position in the sequence
-    PRIMARY KEY (question_id)
-    CONSTRAINT fk_trigger_question FOREIGN KEY (trigger_question_id) REFERENCES question (question_id) ON DELETE SET NULL
-    CONSTRAINT fk_trigger_option FOREIGN KEY (trigger_option_id) REFERENCES option (option_id) ON DELETE SET NULL;
+    sort_order int NOT NULL -- position in the sequence
 );
 
 
 CREATE TABLE attribute (
-    attribute_id bigint GENERATED ALWAYS AS IDENTITY,
+    attribute_id bigint GENERATED ALWAYS AS IDENTITY Primary Key,
     code text unique NOT NULL, -- pickup_type, scale_length, body_shape, bridge_type, neck_joint, weight_kg
     label text NOT NULL,
     data_type text NOT NULL,
-    applied_to text NOT NULL, -- currently only for solid body.
-    Primary Key (attribute_id)
+    applied_to text NOT NULL -- currently only for solid body.
 );
 
 
 CREATE TABLE option (
-    option_id bigint GENERATED ALWAYS AS IDENTITY,
-    question_id bigint NOT NULL, -- the question it belongs to
+    option_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    question_id bigint not null REFERENCES question (question_id) ON DELETE CASCADE, -- the question it belongs to
     label text NOT NULL, -- the label of the option
     glossary_text text NOT NULL, -- the glossary text of the option
     image_url text, -- the image url of the option
@@ -77,138 +72,139 @@ CREATE TABLE option (
     media_licence text, -- the media licence of the option
     option_text text NOT NULL, -- the option as the buyer reads it
     option_value text NOT NULL, -- the value of the option
-    sort_order int NOT NULL, -- position in the list of options for the question
-    PRIMARY KEY (option_id)
-    CONSTRAINT fk_question_id FOREIGN KEY (question_id) REFERENCES question (question_id) ON DELETE CASCADE
+    sort_order int NOT NULL -- position in the list of options for the question
 );
 
 CREATE TABLE option_factor (
-    option_factor_id bigint GENERATED ALWAYS AS IDENTITY,
-    option_id bigint NOT NULL, -- user answer this factor explains
-    attribute_id int NOT null, 
+    option_factor_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY Key,
+    option_id bigint not null REFERENCES option (option_id) ON DELETE CASCADE, -- user answer this factor explains
+    attribute_id bigint not null REFERENCES attribute (attribute_id), 
     attribute_code text NOT NULL, -- what it points at, taken from the attribute list
     target_value text NOT NULL, -- the value this answer favours, such as humbucker, single coil, etc.
     weight int NOT NULL, -- the weight of the factor and how much it moves the ranking
     rank int not null, -- its position in the ordered explanation panel
     explanation text , -- the explanation of the factor
-    is_disputed boolean not null, -- true for body wood, so the panel can say the claim is contested
-    PRIMARY KEY (option_factor_id)
-    CONSTRAINT fk_option_factor FOREIGN KEY (option_id) REFERENCES option (option_id) ON DELETE CASCADE
-    CONSTRAINT fk_attribute_factor FOREIGN KEY (attribute_id) REFERENCES attribute (attribute_id)
+    is_disputed boolean not null -- true for body wood, so the panel can say the claim is contested
 );
 
 CREATE TABLE guitar_upgrade_route (
-    upgrade_route_id bigint GENERATED ALWAYS AS IDENTITY,
-    guitar_id bigint NOT NULL,
+    upgrade_route_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    guitar_id not null bigint REFERENCES guitar (guitar_id) ON DELETE CASCADE,
     upgrade_route_type text NOT NULL, -- neck, bridge, pickup, etc.
     upgrade_route_description text NOT NULL, -- 
     upgrade_route_cost numeric NOT NULL, -- 100, 150, etc.
-    upgrade_route_url text, -- https://www.google.com
-    PRIMARY KEY (upgrade_route_id),
-    CONSTRAINT fk_guitar_upgrade FOREIGN KEY (guitar_id) REFERENCES guitar (guitar_id) ON DELETE CASCADE
+    upgrade_route_url text -- https://www.google.com
 );
 
 CREATE TABLE country ( -- https://josealopez.dev/en/blog/sql-address-database-schema
-    iso_code text not null,
+    iso_code text not null PRIMARY KEY,
     country_name text not NULL,
-    curreny_code VARCHAR(3) not null, -- Based on the ISO 4217 Currency Codes standard.
-    PRIMARY KEY (iso_code)
+    curreny_code VARCHAR(3) not null -- Based on the ISO 4217 Currency Codes standard.
 );
 
 CREATE TABLE retailer (
-    retailer_id bigint GENERATED ALWAYS AS IDENTITY,
+    retailer_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     name text not null,
     affiliate_parameter text not null, -- is the tracking parameter added to that shop's links
-    shipping_to text not null,
-    PRIMARY KEY (retailer_id)
+    shipping_to text not null
 );
 
 CREATE TABLE offer (
-    offer_id bigint GENERATED ALWAYS AS IDENTITY,
-    guitar_id bigint not NULL, 
-    retailer_id bigint not null, 
-    country_code text not NULL, 
+    offer_id bigint GENERATED ALWAYS AS IDENTIT PRIMARY KEY,
+    guitar_id bigint not null REFERENCES guitar (guitar_id) ON DELETE CASCADE,, 
+    retailer_id bigint not null REFERENCES retailer (retailer_id) ON DELETE CASCADE,, 
+    country_code text REFERENCES country (iso_code), 
     price numeric not NULL, 
     currency_code varchar(3) not NULL, 
     product_url text not NULL, 
     affiliate_url text, 
     in_stock boolean NOT null DEFAULT TRUE, 
-    price_checked_at timestamp DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (offer_id),
-    CONSTRAINT fk_offer_guitar FOREIGN KEY (guitar_id) REFERENCES guitar (guitar_id) ON DELETE CASCADE,
-    CONSTRAINT fk_offer_retailer FOREIGN KEY (retailer_id) REFERENCES retailer (retailer_id) ON DELETE CASCADE,
-    CONSTRAINT fk_offer_country FOREIGN KEY (country_code) REFERENCES country (iso_code)
+    price_checked_at timestamp DEFAULT CURRENT_TIMESTAMP
+
 );
 
 CREATE TABLE app_user (
-    app_user_id bigint GENERATED ALWAYS AS IDENTITY,
+    app_user_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     email text UNIQUE NOT NULL, 
     password_hash text NOT NULL, 
     display_name text NOT NULL, 
     created_at timestamp DEFAULT CURRENT_TIMESTAMP,
-    deleted_at timestamp,
-    PRIMARY KEY (app_user_id)
+    deleted_at timestamp
 );
 
 CREATE TABLE session (
-    session_id bigint GENERATED ALWAYS AS IDENTITY,
-    app_user_id bigint, -- nullable for anonymous recommendation sessions
-    country_code text, 
+    session_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    app_user_id bigint REFERENCES app_user (app_user_id) ON DELETE SET NULL, -- nullable for anonymous recommendation sessions
+    country_code text REFERENCES country (iso_code), 
     depth text NOT NULL, -- plain, standard, technical
     owns_guitar boolean NOT NULL DEFAULT FALSE, 
     budget_max numeric, 
     handedness text, -- RIGHT, LEFT
     condition_pref text, -- NEW, USED, ANY
     started_at timestamp DEFAULT CURRENT_TIMESTAMP,
-    last_seen_at timestamp DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (session_id),
-    CONSTRAINT fk_session_user FOREIGN KEY (app_user_id) REFERENCES app_user (app_user_id) ON DELETE SET NULL,
-    CONSTRAINT fk_session_country FOREIGN KEY (country_code) REFERENCES country (iso_code)
+    last_seen_at timestamp DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE answer (
-    answer_id bigint GENERATED ALWAYS AS IDENTITY,
-    session_id bigint NOT NULL, 
-    question_id bigint NOT NULL, 
-    option_id bigint, 
+    answer_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,, 
+    question_id bigint NOT NULL REFERENCES question (question_id) ON DELETE CASCADE,, 
+    option_id bigint REFERENCES option (option_id) ON DELETE SET NULL, 
     value_text text, 
     value_number numeric, 
-    answered_at timestamp DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (answer_id),
-    CONSTRAINT fk_answer_session FOREIGN KEY (session_id) REFERENCES session (session_id) ON DELETE CASCADE,
-    CONSTRAINT fk_answer_question FOREIGN KEY (question_id) REFERENCES question (question_id) ON DELETE CASCADE,
-    CONSTRAINT fk_answer_option FOREIGN KEY (option_id) REFERENCES option (option_id) ON DELETE SET NULL
+    answered_at timestamp DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE owned_guitar(
-    owned_guitar_id bigint GENERATED ALWAYS AS IDENTITY,
-    app_user_id bigint, 
-    session_id bigint NOT NULL, 
-    guitar_id bigint, -- Can be null if custom text matched via named_model
-    described_attributes text, -- JSON or text description if model isn't in catalog
-    lacks text, -- What the user feels it lacks
-    PRIMARY KEY (owned_guitar_id),
-    CONSTRAINT fk_owned_user FOREIGN KEY (app_user_id) REFERENCES app_user (app_user_id) ON DELETE CASCADE,
-    CONSTRAINT fk_owned_session FOREIGN KEY (session_id) REFERENCES session (session_id) ON DELETE CASCADE,
-    CONSTRAINT fk_owned_guitar FOREIGN KEY (guitar_id) REFERENCES guitar (guitar_id) ON DELETE SET NULL
+    owned_guitar_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    app_user_id bigint REFERENCES app_user (app_user_id) ON DELETE CASCADE,, 
+    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,, 
+    guitar_id bigint REFERENCES guitar (guitar_id) ON DELETE SET NULL, -- can be null if custom text matched via named_model
+    described_attributes text, -- json or text description if model isn't in catalog
+    lacks text -- what the user feels it lacks
+  
 );
 
 CREATE TABLE named_model (
-    named_model_id bigint GENERATED ALWAYS AS IDENTITY,
-    session_id bigint NOT NULL, 
-    raw_text text NOT NULL, -- What the user typed when searching/describing a model
-    matched_guitar_id bigint, 
-    matched_at timestamp DEFAULT CURRENT_TIMESTAMP,
-    PRIMARY KEY (named_model_id),
-    CONSTRAINT fk_named_session FOREIGN KEY (session_id) REFERENCES session (session_id) ON DELETE CASCADE,
-    CONSTRAINT fk_named_guitar FOREIGN KEY (matched_guitar_id) REFERENCES guitar (guitar_id) ON DELETE SET NULL
+    named_model_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE, 
+    raw_text text NOT NULL, -- what the user typed when searching a model
+    matched_guitar_id bigint REFERENCES guitar (guitar_id) ON DELETE SET NULL, 
+    matched_at timestamp DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE guitar_spec (
-    guitar_spec_id bigint GENERATED ALWAYS AS IDENTITY,
-    guitar_id bigint NOT NULL,
+    guitar_spec_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    guitar_id bigint NOT NULL REFERENCES guitar (guitar_id) ON DELETE CASCADE,
     spec_key text NOT NULL, -- e.g., 'nut_material', 'string_gauge', 'case_included'
     spec_value text NOT NULL, -- e.g., 'Graph Tech TUSQ', '009-042', 'Hard Shell Case'
-    PRIMARY KEY (guitar_spec_id),
-    CONSTRAINT fk_spec_guitar FOREIGN KEY (guitar_id) REFERENCES guitar (guitar_id) ON DELETE CASCADE
+);
+
+CREATE TABLE recommendation (
+    recommendation_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY Key,
+    run_id bigint NOT NULL REFERENCES recommendation_run (run_id) ON DELETE CASCADE,
+    guitar_id bigint NOT NULL REFERENCES guitar (guitar_id) ON DELETE CASCADE,
+    offer_id bigint REFERENCES offer (offer_id) ON DELETE SET NULL, -- links to the specific retailer offer priced for the session's country
+    rank int NOT NULL, -- position in the shortlist ranking
+    score numeric NOT NULL, -- match score calculation
+    is_near_miss boolean NOT NULL DEFAULT FALSE, -- true if it is a near-miss candidate
+    failed_limit text -- the specific limit it failed if it is a near miss
+);
+
+CREATE TABLE recommendation_run (
+    run_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,
+    candidates_before_filters int NOT NULL, -- number of guitars before constraints
+    candidates_after_filters int NOT NULL,  -- number of guitars remaining after filtering
+    shortfall_reason text,                  -- why a shortlist came back thin
+    conflict_flagged boolean NOT NULL DEFAULT FALSE, -- flag if conflicting answers occurred
+    ran_at timestamp DEFAULT CURRENT_TIMESTAMP    -- when this evaluation run occurred
+);
+
+CREATE TABLE recommendation_reason (
+    recommendation_reason_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    recommendation_id bigint NOT NULL REFERENCES recommendation (recommendation_id) ON DELETE CASCADE,
+    option_factor_id bigint NOT NULL REFERENCES option_factor (option_factor_id) ON DELETE CASCADE, 
+    contribution numeric NOT NULL, -- how much this factor contributed to the score
+    shown boolean NOT NULL DEFAULT TRUE -- whether this reason text was rendered to the buyer
 );
