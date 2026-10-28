@@ -203,3 +203,12 @@ CREATE TABLE named_model (
     CONSTRAINT fk_named_session FOREIGN KEY (session_id) REFERENCES session (session_id) ON DELETE CASCADE,
     CONSTRAINT fk_named_guitar FOREIGN KEY (matched_guitar_id) REFERENCES guitar (guitar_id) ON DELETE SET NULL
 );
+
+CREATE TABLE guitar_spec (
+    guitar_spec_id bigint GENERATED ALWAYS AS IDENTITY,
+    guitar_id bigint NOT NULL,
+    spec_key text NOT NULL, -- e.g., 'nut_material', 'string_gauge', 'case_included'
+    spec_value text NOT NULL, -- e.g., 'Graph Tech TUSQ', '009-042', 'Hard Shell Case'
+    PRIMARY KEY (guitar_spec_id),
+    CONSTRAINT fk_spec_guitar FOREIGN KEY (guitar_id) REFERENCES guitar (guitar_id) ON DELETE CASCADE
+);
