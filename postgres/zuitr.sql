@@ -37,7 +37,6 @@ CREATE TABLE guitar (
     created_at timestamp DEFAULT CURRENT_TIMESTAMP,
     updated_at timestamp DEFAULT CURRENT_TIMESTAMP,
     PRIMARY KEY (guitar_id)
-    CONSTRAINT 
 );
 
 
@@ -48,8 +47,8 @@ CREATE TABLE guitar_upgrade_route (
     upgrade_route_description text NOT NULL, -- 
     upgrade_route_cost numeric NOT NULL, -- 100, 150, etc.
     upgrade_route_url text, -- https://www.google.com
-    PRIMARY KEY (upgrade_route_id)
-    CONSTRAINT
+    PRIMARY KEY (upgrade_route_id),
+    CONSTRAINT fk_guitar_id FOREIGN KEY (guitar_id) REFERENCES guitar (guitar_id) ON DELETE CASCADE
 );
 
 CREATE TABLE attribute (
@@ -59,7 +58,6 @@ CREATE TABLE attribute (
     data_type text NOT NULL, -- enum, number or boolean
     applied_to text NOT NULL, -- currently only for solid body.
     Primary Key (attribute_id)
-    CONSTRAINT
 );
 
 CREATE TABLE question (
@@ -90,11 +88,13 @@ CREATE TABLE option (
     option_value text NOT NULL, -- the value of the option
     sort_order int NOT NULL, -- position in the list of options for the question
     PRIMARY KEY (option_id)
+    CONSTRAINT fk_question_id FOREIGN KEY (question_id) REFERENCES question (question_id) ON DELETE CASCADE
 );
 
 CREATE TABLE option_factor (
     option_factor_id bigint GENERATED ALWAYS AS IDENTITY,
-    option_id bigint NOT NULL, -- he answer this factor explains
+    option_id bigint NOT NULL, -- user answer this factor explains
+    attribute_id int NOT null, 
     attribute_code text NOT NULL, -- what it points at, taken from the attribute list
     target_value text NOT NULL, -- the value this answer favours, such as humbucker, single coil, etc.
     weight int NOT NULL, -- the weight of the factor and how much it moves the ranking
@@ -102,6 +102,8 @@ CREATE TABLE option_factor (
     explanation text , -- the explanation of the factor
     is_disputed boolean not null, -- true for body wood, so the panel can say the claim is contested
     PRIMARY KEY (option_factor_id)
+    CONSTRAINT fk_option_id FOREIGN KEY (option_id) REFERENCES option (option_id) ON DELETE CASCADE
+    CONSTRAINT fk_attribute_id FOREIGN KEY (attribute_id) REFERENCES attribute (attribute_id)
 );
 
 CREATE TABLE location (
