@@ -30,7 +30,7 @@ CREATE TABLE guitar (
     source_url text, -- https://www.google.com
     spec_checked_at date, -- 2026-01-01
     -- price_eur numeric NOT NULL, -- 1000, 1500, etc.
-    upgrade_route text, -- upgrade route is always available for every guitar but it should be called modding for high end guitar which already used best of industrial standard and do not need to upgrade normally
+    -- upgrade_route text, -- upgrade route is always available for every guitar but it should be called modding for high end guitar which already used best of industrial standard and do not need to upgrade normally
     created_at timestamp DEFAULT CURRENT_TIMESTAMP,
     updated_at timestamp DEFAULT CURRENT_TIMESTAMP
 );
