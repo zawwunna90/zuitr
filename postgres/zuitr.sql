@@ -1,14 +1,11 @@
 CREATE DATABASE zuitr;
-CREATE USER zuitr WITH PASSWORD 'zuitr';
-
-\c zuitr
 
 CREATE TABLE guitar (
     guitar_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     brand text NOT NULL, -- FENDER, GIBSON, IBANEZ, ESP, etc.
     model text NOT NULL, -- Telecaster, Les Paul, Stratocaster, SG, etc.
     handedness text NOT NULL, -- RIGHT, LEFT
-    body_type text NOT NULL, -- Electric, Acoustic, etc.
+    body_type text NOT NULL, -- solid, semi-Hollow, etc.
     body_shape text NOT NULL, -- S Type, T Type, LP Type, etc.
     body_material text NOT NULL, -- ASH, BIRCH, MAPLE, OAK, etc.
     pickup_layout text NOT NULL, -- HSS, HSH, HS, HH, etc.
@@ -22,7 +19,7 @@ CREATE TABLE guitar (
     neck_profile text NOT NULL, -- thin_c, medium_c, chunky_c, etc.
     neck_scale_length_inches numeric NOT NULL, -- 24.75, 25.5, etc.
     fret_count int NOT NULL, -- 22, 24, etc.
-    fret_material text NOT NULL, -- rosewood, maple, ebony, etc.
+    fret_material text NOT NULL, -- Nickel-Silver, Stainless Steel, Gold Alloy, etc.
     fingerboard_material text NOT NULL, -- rosewood, maple, ebony, etc.
     fingerboard_radius numeric NOT NULL, -- 12, 14, etc.
     string_count int NOT NULL, -- 6, 7, 8, etc.
@@ -45,8 +42,8 @@ CREATE TABLE question (
     help_text text, -- the help text as the buyer reads it
     min_depth text NOT NULL, -- plain, standard or technical: the lowest setting at which it appears
     requires_ownership boolean NOT NULL, -- true for the two questions only guitar owners see
-    trigger_question_id bigint REFERENCES question (question_id) ON DELETE SET NULL , -- set for a follow-up, such as the amplifier question
-    trigger_option_id bigint REFERENCES option (option_id) ON DELETE SET NULL, -- set for a follow-up, such as the amplifier question
+    -- trigger_question_id bigint REFERENCES question (question_id) ON DELETE SET NULL, -- set for a follow-up, such as the amplifier question
+    trigger_option_id bigint, -- set for a follow-up, such as the amplifier question
     input_type text NOT NULL, -- text, number, boolean, date, etc.
     sort_order int NOT NULL -- position in the sequence
 );
@@ -75,11 +72,16 @@ CREATE TABLE option (
     sort_order int NOT NULL -- position in the list of options for the question
 );
 
+ALTER TABLE question
+    ADD CONSTRAINT fk_question_trigger_option
+    FOREIGN KEY (trigger_option_id) REFERENCES option (option_id)
+    ON DELETE SET NULL;
+
 CREATE TABLE option_factor (
     option_factor_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY Key,
     option_id bigint not null REFERENCES option (option_id) ON DELETE CASCADE, -- user answer this factor explains
     attribute_id bigint not null REFERENCES attribute (attribute_id), 
-    attribute_code text NOT NULL, -- what it points at, taken from the attribute list
+    -- attribute_code text NOT NULL, -- what it points at, taken from the attribute list
     target_value text NOT NULL, -- the value this answer favours, such as humbucker, single coil, etc.
     weight int NOT NULL, -- the weight of the factor and how much it moves the ranking
     rank int not null, -- its position in the ordered explanation panel
@@ -89,7 +91,7 @@ CREATE TABLE option_factor (
 
 CREATE TABLE guitar_upgrade_route (
     upgrade_route_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    guitar_id not null bigint REFERENCES guitar (guitar_id) ON DELETE CASCADE,
+    guitar_id  bigint not null REFERENCES guitar (guitar_id) ON DELETE CASCADE,
     upgrade_route_type text NOT NULL, -- neck, bridge, pickup, etc.
     upgrade_route_description text NOT NULL, -- 
     upgrade_route_cost numeric NOT NULL, -- 100, 150, etc.
@@ -99,7 +101,7 @@ CREATE TABLE guitar_upgrade_route (
 CREATE TABLE country ( -- https://josealopez.dev/en/blog/sql-address-database-schema
     iso_code text not null PRIMARY KEY,
     country_name text not NULL,
-    curreny_code VARCHAR(3) not null -- Based on the ISO 4217 Currency Codes standard.
+    currency_code VARCHAR(3) not null -- Based on the ISO 4217 Currency Codes standard.
 );
 
 CREATE TABLE retailer (
@@ -110,10 +112,10 @@ CREATE TABLE retailer (
 );
 
 CREATE TABLE offer (
-    offer_id bigint GENERATED ALWAYS AS IDENTIT PRIMARY KEY,
-    guitar_id bigint not null REFERENCES guitar (guitar_id) ON DELETE CASCADE,, 
-    retailer_id bigint not null REFERENCES retailer (retailer_id) ON DELETE CASCADE,, 
-    country_code text REFERENCES country (iso_code), 
+    offer_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    guitar_id bigint UNIQUE not null REFERENCES guitar (guitar_id) ON DELETE CASCADE,
+    retailer_id bigint UNIQUE not null REFERENCES retailer (retailer_id) ON DELETE CASCADE,
+    country_code text UNIQUE not null REFERENCES country (iso_code), 
     price numeric not NULL, 
     currency_code varchar(3) not NULL, 
     product_url text not NULL, 
@@ -147,8 +149,8 @@ CREATE TABLE session (
 
 CREATE TABLE answer (
     answer_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,, 
-    question_id bigint NOT NULL REFERENCES question (question_id) ON DELETE CASCADE,, 
+    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,
+    question_id bigint NOT NULL REFERENCES question (question_id) ON DELETE CASCADE,
     option_id bigint REFERENCES option (option_id) ON DELETE SET NULL, 
     value_text text, 
     value_number numeric, 
@@ -157,8 +159,8 @@ CREATE TABLE answer (
 
 CREATE TABLE owned_guitar(
     owned_guitar_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    app_user_id bigint REFERENCES app_user (app_user_id) ON DELETE CASCADE,, 
-    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,, 
+    app_user_id bigint REFERENCES app_user (app_user_id) ON DELETE CASCADE,
+    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,
     guitar_id bigint REFERENCES guitar (guitar_id) ON DELETE SET NULL, -- can be null if custom text matched via named_model
     described_attributes text, -- json or text description if model isn't in catalog
     lacks text -- what the user feels it lacks
@@ -177,7 +179,17 @@ CREATE TABLE guitar_spec (
     guitar_spec_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     guitar_id bigint NOT NULL REFERENCES guitar (guitar_id) ON DELETE CASCADE,
     spec_key text NOT NULL, -- e.g., 'nut_material', 'string_gauge', 'case_included'
-    spec_value text NOT NULL, -- e.g., 'Graph Tech TUSQ', '009-042', 'Hard Shell Case'
+    spec_value text NOT NULL -- e.g., 'Graph Tech TUSQ', '009-042', 'Hard Shell Case'
+);
+
+CREATE TABLE recommendation_run (
+    run_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,
+    candidates_before_filters int NOT NULL, -- number of guitars before constraints
+    candidates_after_filters int NOT NULL,  -- number of guitars remaining after filtering
+    shortfall_reason text,                  -- why a shortlist came back thin
+    conflict_flagged boolean NOT NULL DEFAULT FALSE, -- flag if conflicting answers occurred
+    ran_at timestamp DEFAULT CURRENT_TIMESTAMP    -- when this evaluation run occurred
 );
 
 CREATE TABLE recommendation (
@@ -189,16 +201,6 @@ CREATE TABLE recommendation (
     score numeric NOT NULL, -- match score calculation
     is_near_miss boolean NOT NULL DEFAULT FALSE, -- true if it is a near-miss candidate
     failed_limit text -- the specific limit it failed if it is a near miss
-);
-
-CREATE TABLE recommendation_run (
-    run_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,
-    candidates_before_filters int NOT NULL, -- number of guitars before constraints
-    candidates_after_filters int NOT NULL,  -- number of guitars remaining after filtering
-    shortfall_reason text,                  -- why a shortlist came back thin
-    conflict_flagged boolean NOT NULL DEFAULT FALSE, -- flag if conflicting answers occurred
-    ran_at timestamp DEFAULT CURRENT_TIMESTAMP    -- when this evaluation run occurred
 );
 
 CREATE TABLE recommendation_reason (
