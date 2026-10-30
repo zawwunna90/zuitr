@@ -2,8 +2,8 @@ CREATE TABLE guitar (
     guitar_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     brand text NOT NULL, -- FENDER, GIBSON, IBANEZ, ESP, etc.
     model text NOT NULL, -- Telecaster, Les Paul, Stratocaster, SG, etc.
-    handedness text NOT NULL, -- RIGHT, LEFT
-    body_type text NOT NULL, -- solid, semi-Hollow, etc.
+    handedness text NOT NULL CHECK (handedness IN ('right','left','both')), -- RIGHT, LEFT
+    body_type text NOT NULL (body_type IN ('solid', 'semi_hollow')) , -- currently only solid and semi hollow,  ('hollow', 'acoustic', 'classical' is for later update)
     body_shape text NOT NULL, -- S Type, T Type, LP Type, etc.
     body_material text NOT NULL, -- ASH, BIRCH, MAPLE, OAK, etc.
     pickup_layout text NOT NULL, -- HSS, HSH, HS, HH, etc.
@@ -15,15 +15,15 @@ CREATE TABLE guitar (
     neck_joint text NOT NULL, -- bolt_on, set_neck, neck_through, etc.
     neck_material text NOT NULL, -- wood, metal, etc.
     neck_profile text NOT NULL, -- thin_c, medium_c, chunky_c, etc.
-    neck_scale_length_inches numeric NOT NULL, -- 24.75, 25.5, etc.
-    fret_count int NOT NULL, -- 22, 24, etc.
+    neck_scale_length_inches numeric NOT NULL CHECK (neck_scale_length_inches > 0), -- 24.75, 25.5, etc.
+    fret_count int NOT NULL CHECK (fret_count > 0), -- 22, 24, etc. 
     fret_material text NOT NULL, -- Nickel-Silver, Stainless Steel, Gold Alloy, etc.
     fingerboard_material text NOT NULL, -- rosewood, maple, ebony, etc.
-    fingerboard_radius numeric NOT NULL, -- 12, 14, etc.
-    string_count int NOT NULL, -- 6, 7, 8, etc.
+    fingerboard_radius numeric NOT NULL CHECK (fingerboard_radius > 0), -- 12, 14, etc.
+    string_count int NOT NULL (string_count > 0), -- 4, 5, 6, 7, 8, etc.
     is_multiscale boolean NOT NULL, -- TRUE, FALSE    -- If true, the guitar has a scale length of 25.5 inches in Low E string and a scale length of 24.75 inches in High E string
-    weight_kg numeric, -- 3.5, 4.0, etc.
-    year numeric,
+    weight_kg numeric CHECK (weight_kg > 0), -- 3.5, 4.0, etc.
+    year numeric CHECK (year > 1850),
     image_url text, -- https://www.google.com/images/branding/googlelogo/1x/googlelogo_color_272x92dp.png
     source_url text, -- https://www.google.com
     spec_checked_at date, -- 2026-01-01
@@ -31,6 +31,15 @@ CREATE TABLE guitar (
     -- upgrade_route text, -- upgrade route is always available for every guitar but it should be called modding for high end guitar which already used best of industrial standard and do not need to upgrade normally
     created_at timestamp DEFAULT CURRENT_TIMESTAMP,
     updated_at timestamp DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE genres ( 
+    genre_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY
+    guitar_id bigint not null REFERENCES guitar (guitar_id) ON DELETE CASCADE,
+    name TEXT NOT NULL, -- alternative, modern rock, blues, jazz, rock. etc.
+    description TEXT, 
+    created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+    update_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE question (
@@ -42,16 +51,15 @@ CREATE TABLE question (
     requires_ownership boolean NOT NULL, -- true for the two questions only guitar owners see
     -- trigger_question_id bigint REFERENCES question (question_id) ON DELETE SET NULL, -- set for a follow-up, such as the amplifier question
     trigger_option_id bigint, -- set for a follow-up, such as the amplifier question
-    input_type text NOT NULL, -- text, number, boolean, date, etc.
+    input_type text NOT NULL CHECK (input_type IN ('text', 'number', 'boolean', 'date', 'select')), -- text, number, boolean, date, etc.
     sort_order int NOT NULL -- position in the sequence
 );
-
 
 CREATE TABLE attribute (
     attribute_id bigint GENERATED ALWAYS AS IDENTITY Primary Key,
     code text unique NOT NULL, -- pickup_type, scale_length, body_shape, bridge_type, neck_joint, weight_kg
     label text NOT NULL,
-    data_type text NOT NULL,
+    data_type text NOT NULL CHECK (data_type IN ('text', 'number', 'boolean', 'date')),
     applied_to text NOT NULL -- currently only for solid body.
 );
 
@@ -92,7 +100,7 @@ CREATE TABLE guitar_upgrade_route (
     guitar_id  bigint not null REFERENCES guitar (guitar_id) ON DELETE CASCADE,
     upgrade_route_type text NOT NULL, -- neck, bridge, pickup, etc.
     upgrade_route_description text NOT NULL, -- 
-    upgrade_route_cost numeric NOT NULL, -- 100, 150, etc.
+    upgrade_route_cost numeric NOT NULL CHECK (upgrade_route_cost >= 0), -- 100, 150, etc.
     upgrade_route_url text -- https://www.google.com
 );
 
@@ -114,7 +122,7 @@ CREATE TABLE offer (
     guitar_id bigint UNIQUE not null REFERENCES guitar (guitar_id) ON DELETE CASCADE,
     retailer_id bigint UNIQUE not null REFERENCES retailer (retailer_id) ON DELETE CASCADE,
     country_code text UNIQUE not null REFERENCES country (iso_code), 
-    price numeric not NULL, 
+    price numeric not NULL CHECK (price >= 0), 
     currency_code varchar(3) not NULL, 
     product_url text not NULL, 
     affiliate_url text, 
@@ -138,18 +146,18 @@ CREATE TABLE session (
     country_code text REFERENCES country (iso_code), 
     depth text NOT NULL, -- plain, standard, technical
     owns_guitar boolean NOT NULL DEFAULT FALSE, 
-    budget_max numeric, 
-    handedness text, -- RIGHT, LEFT
-    condition_pref text, -- NEW, USED, ANY
+    budget_max numeric CHECK (budget_max >= 0), 
+    handedness text CHECK (handedness IN ('right', 'left', 'both')), -- RIGHT, LEFT
+    condition_pref text CHECK (condition_pref IN ('new', 'used', 'any')), -- NEW, USED, ANY
     started_at timestamp DEFAULT CURRENT_TIMESTAMP,
     last_seen_at timestamp DEFAULT CURRENT_TIMESTAMP
 );
 
 CREATE TABLE answer (
     answer_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,
-    question_id bigint NOT NULL REFERENCES question (question_id) ON DELETE CASCADE,
-    option_id bigint REFERENCES option (option_id) ON DELETE SET NULL, 
+    session_id bigint NOT NULL UNIQUE REFERENCES session (session_id) ON DELETE CASCADE,
+    question_id bigint NOT NULL UNIQUE REFERENCES question (question_id) ON DELETE CASCADE,
+    option_id bigint UNIQUE REFERENCES option (option_id) ON DELETE SET NULL, 
     value_text text, 
     value_number numeric, 
     answered_at timestamp DEFAULT CURRENT_TIMESTAMP
@@ -176,16 +184,16 @@ CREATE TABLE named_model (
 CREATE TABLE guitar_spec (
     guitar_spec_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     guitar_id bigint NOT NULL REFERENCES guitar (guitar_id) ON DELETE CASCADE,
-    spec_key text NOT NULL, -- e.g., 'nut_material', 'string_gauge', 'case_included'
-    spec_value text NOT NULL -- e.g., 'Graph Tech TUSQ', '009-042', 'Hard Shell Case'
+    spec_key text NOT NULL, -- e.g, 'nut_material', 'string_gauge', 'case_included'
+    spec_value text NOT NULL -- e.g, 'Graph Tech TUSQ', '009-042', 'Hard Shell Case'
 );
 
 CREATE TABLE recommendation_run (
     run_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     session_id bigint NOT NULL REFERENCES session (session_id) ON DELETE CASCADE,
-    candidates_before_filters int NOT NULL, -- number of guitars before constraints
-    candidates_after_filters int NOT NULL,  -- number of guitars remaining after filtering
-    shortfall_reason text,                  -- why a shortlist came back thin
+    candidates_before_filters int NOT NULL CHECK (candidates_before_filters >= 0), -- number of guitars before constraints
+    candidates_after_filters int NOT NULL candidates_after_filters int NOT NULL CHECK (candidates_after_filters >= 0),  -- number of guitars remaining after filtering
+    shortfall_reason text,   -- why a shortlist came back thin
     conflict_flagged boolean NOT NULL DEFAULT FALSE, -- flag if conflicting answers occurred
     ran_at timestamp DEFAULT CURRENT_TIMESTAMP    -- when this evaluation run occurred
 );
@@ -195,8 +203,8 @@ CREATE TABLE recommendation (
     run_id bigint NOT NULL REFERENCES recommendation_run (run_id) ON DELETE CASCADE,
     guitar_id bigint NOT NULL REFERENCES guitar (guitar_id) ON DELETE CASCADE,
     offer_id bigint REFERENCES offer (offer_id) ON DELETE SET NULL, -- links to the specific retailer offer priced for the session's country
-    rank int NOT NULL, -- position in the shortlist ranking
-    score numeric NOT NULL, -- match score calculation
+    rank int NOT NULL CHECK (rank > 0), -- position in the shortlist ranking
+    score numeric NOT NULL CHECK (score >= 0), -- match score calculation
     is_near_miss boolean NOT NULL DEFAULT FALSE, -- true if it is a near-miss candidate
     failed_limit text -- the specific limit it failed if it is a near miss
 );
