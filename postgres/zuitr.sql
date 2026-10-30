@@ -1,5 +1,3 @@
-CREATE DATABASE zuitr;
-
 CREATE TABLE guitar (
     guitar_id bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
     brand text NOT NULL, -- FENDER, GIBSON, IBANEZ, ESP, etc.
