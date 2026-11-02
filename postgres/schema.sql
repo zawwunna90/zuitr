@@ -34,12 +34,12 @@ CREATE TABLE guitar (
         ('fixed','vintage_trem','floating','evertune','bigsby','wraparound')),
     neck_joint text NOT NULL CHECK (neck_joint IN ('bolt_on','set_neck','neck_through')),
     neck_material text NOT NULL,
-    neck_profile text NOT NULL,
+    neck_profile text,                -- Ibanez name theirs; most makers do not
     neck_scale_length_inches numeric NOT NULL CHECK (neck_scale_length_inches > 0),
     fret_count int NOT NULL CHECK (fret_count > 0),
-    fret_material text NOT NULL,
+    fret_material text,               -- rarely published below the boutique tier
     fingerboard_material text NOT NULL,
-    fingerboard_radius numeric NOT NULL CHECK (fingerboard_radius > 0),
+    fingerboard_radius numeric CHECK (fingerboard_radius > 0),  -- often unpublished
     string_count int NOT NULL CHECK (string_count > 0),
     is_multiscale boolean NOT NULL,
     weight_kg numeric CHECK (weight_kg > 0),
