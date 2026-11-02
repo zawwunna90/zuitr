@@ -17,7 +17,13 @@ CREATE DATABASE zuitr;
 --    Created without a password here on purpose -- set it with:
 --        ALTER ROLE zuitr_db_user WITH ENCRYPTED PASSWORD :'pw';
 --    or create the role with createuser -P before running this file.
-CREATE ROLE zuitr_db_user WITH LOGIN;
+DO $$
+BEGIN
+    IF NOT EXISTS (SELECT 1 FROM pg_roles WHERE rolname = 'zuitr_db_user') THEN
+        CREATE ROLE zuitr_db_user WITH LOGIN;
+    END IF;
+END
+$$;
 
 -- 3. Database-level privileges
 GRANT CONNECT ON DATABASE zuitr TO zuitr_db_user;
