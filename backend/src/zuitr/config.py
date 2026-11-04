@@ -1,8 +1,5 @@
-"""Database settings, read from the environment.
-
-Credentials are never written in source. ``.env`` holds them locally and
-is listed in ``.gitignore``; in deployment the same names are set as real
-environment variables, so no code changes between the two.
+"""
+Database settings, read from the environment.
 """
 
 from __future__ import annotations
@@ -27,7 +24,9 @@ class DatabaseConfig:
 
     @property
     def conninfo(self) -> str:
-        """A libpq connection string for psycopg."""
+        """
+        A libpq connection string for psycopg.
+        """
         return (
             f"host={self.host} port={self.port} dbname={self.name} "
             f"user={self.user} password={self.password}"
