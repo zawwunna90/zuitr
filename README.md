@@ -40,6 +40,16 @@ Drops the database and rebuilds it from `postgres/schema.sql` and
 `postgres/seed.sql`. While the project has no data worth keeping this is
 how a schema change is applied; migrations replace it later.
 
+## Running it
+
+Two terminals.
+
+    cd backend && python3 wsgi.py          # API on http://localhost:5001
+
+    cd frontend && npm install && npm run dev   # http://localhost:5173
+
+Vite proxies `/api` to Flask, so the browser sees a single origin.
+
 ## Running the tests
 
     cd backend
@@ -48,8 +58,12 @@ how a schema change is applied; migrations replace it later.
 The engine tests need no database: the business rules are pure functions
 over the domain types, and the repository is an interface the tests
 satisfy with an in-memory implementation. The tests in
-`test_repository_postgres.py` do need a seeded database and skip
-themselves with a message when there is not one.
+`test_repository_postgres.py` and `test_story_one_acceptance.py` do need a
+seeded database and skip themselves with a message when there is not one.
+
+`test_story_one_acceptance.py` is the one that says user story 1 is
+finished: it drives the real Flask app against the real database and
+checks the journey in the story's own terms.
 
 ## Layout
 
