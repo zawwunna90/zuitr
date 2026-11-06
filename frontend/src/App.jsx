@@ -2,8 +2,7 @@ import { useEffect, useState } from 'react'
 import { fetchGenres, fetchRecommendations } from './api.js'
 
 // The questionnaire for user story 1: three questions, then a shortlist.
-// Each option carries a short gloss, so the buyer learns what they are
-// choosing between while they choose it rather than afterwards.
+// Each option carries a short gloss, so the buyer learns what they are choosing between while they choose it rather than afterwards.
 
 const HANDEDNESS = [
   { value: 'right', label: 'Right-handed',
@@ -18,7 +17,23 @@ const GENRE_LABELS = {
   blues: ['Blues', 'Warmer, lower-output pickups for a softer attack.'],
   indie: ['Indie and pop', 'Bright, clean tones; comfort matters more than power.'],
   jazz: ['Jazz', 'Smooth, round tone with little distortion.'],
-  country: ['Country', 'Sharp, snappy attack and clear note separation.'],
+  country: ['Country & Bluegrass', 'Sharp, snappy attack and clear note separation.'],
+  funk: ['Funk & R&B/Soul', 'Bring, low-output single coil to deliver a sharp, cutting, and scratchy rhythm tone.'],
+  raggae: ['Raggae', 'Clean single-coils or P90 pickups rolled slightly back on tone to give a short, percussive, woody chop.'],
+  
+
+	//  • Rock: Medium-output humbuckers or punchy single-coils loaded into a versatile guitar for a balanced, crunchy bite.
+	//	• Metal: High-output active pickups and extended-scale necks designed to retain clarity in heavy, low-register tunings.
+	//	• Blues: Low-to-medium output single-coils or vintage humbuckers that emphasize touch-sensitive dynamics and warm string bending.
+	//	• Jazz: Warm, low-output neck humbuckers on a thick hollow-body guitar strung with heavy-gauge flatwound strings.
+	//	• Country & Bluegrass: Bright, twangy bridge single-coils for electric picking, or loud, resonant dreadnought acoustics for acoustic projection.
+	//	• Folk & Acoustic: Balanced, mid-sized acoustic bodies (like an Auditorium) that blend vocal frequencies with crisp, natural string detail.
+	//	• Classical: Nylon strings on a wide, flat fretboard with no electronics, relying entirely on the acoustic wood resonance.
+	//	• Flamenco: Lightweight cypress wood bodies with low string action designed for a bright, percussive, and snappy attack.
+	//  • Funk & R&B/Soul: Bright, low-output single-coils (especially the middle positions) to deliver a sharp, cutting, and scratchy rhythm tone.
+	//	• Reggae: Clean single-coils or bright P90 pickups rolled slightly back on tone to give a short, percussive, woody chop.
+	//  • Pop: Ultra-clean, modern single-coils or split-coil humbuckers engineered for a polished, pristine sound that fits perfectly in a mix.
+
 }
 
 const money = (amount, currency = 'EUR') =>
@@ -35,8 +50,8 @@ export default function App() {
   const [error, setError] = useState(null)
   const [loading, setLoading] = useState(false)
 
-  // The genre options come from the catalogue, so the questionnaire can
-  // never offer a style no guitar has been rated for.
+  // The genre options come from the catalogue, so the questionnaire can never offer a style no guitar has been rated for.
+
   useEffect(() => {
     fetchGenres()
       .then((data) => setGenres(data.genres))
