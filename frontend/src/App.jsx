@@ -22,17 +22,17 @@ const GENRE_LABELS = {
   raggae: ['Raggae', 'Clean single-coils or P90 pickups rolled slightly back on tone to give a short, percussive, woody chop.'],
   
 
-	//  • Rock: Medium-output humbuckers or punchy single-coils loaded into a versatile guitar for a balanced, crunchy bite.
-	//	• Metal: High-output active pickups and extended-scale necks designed to retain clarity in heavy, low-register tunings.
-	//	• Blues: Low-to-medium output single-coils or vintage humbuckers that emphasize touch-sensitive dynamics and warm string bending.
-	//	• Jazz: Warm, low-output neck humbuckers on a thick hollow-body guitar strung with heavy-gauge flatwound strings.
-	//	• Country & Bluegrass: Bright, twangy bridge single-coils for electric picking, or loud, resonant dreadnought acoustics for acoustic projection.
-	//	• Folk & Acoustic: Balanced, mid-sized acoustic bodies (like an Auditorium) that blend vocal frequencies with crisp, natural string detail.
-	//	• Classical: Nylon strings on a wide, flat fretboard with no electronics, relying entirely on the acoustic wood resonance.
-	//	• Flamenco: Lightweight cypress wood bodies with low string action designed for a bright, percussive, and snappy attack.
-	//  • Funk & R&B/Soul: Bright, low-output single-coils (especially the middle positions) to deliver a sharp, cutting, and scratchy rhythm tone.
-	//	• Reggae: Clean single-coils or bright P90 pickups rolled slightly back on tone to give a short, percussive, woody chop.
-	//  • Pop: Ultra-clean, modern single-coils or split-coil humbuckers engineered for a polished, pristine sound that fits perfectly in a mix.
+//  • Rock: Medium-output humbuckers or punchy single-coils loaded into a versatile guitar for a balanced, crunchy bite.
+//	• Metal: High-output active pickups and extended-scale necks designed to retain clarity in heavy, low-register tunings.
+//	• Blues: Low-to-medium output single-coils or vintage humbuckers that emphasize touch-sensitive dynamics and warm string bending.
+//	• Jazz: Warm, low-output neck humbuckers on a thick hollow-body guitar strung with heavy-gauge flatwound strings.
+//	• Country & Bluegrass: Bright, twangy bridge single-coils for electric picking, or loud, resonant dreadnought acoustics for acoustic projection.
+//	• Folk & Acoustic: Balanced, mid-sized acoustic bodies (like an Auditorium) that blend vocal frequencies with crisp, natural string detail.
+//	• Classical: Nylon strings on a wide, flat fretboard with no electronics, relying entirely on the acoustic wood resonance.
+//	• Flamenco: Lightweight cypress wood bodies with low string action designed for a bright, percussive, and snappy attack.
+//  • Funk & R&B/Soul: Bright, low-output single-coils (especially the middle positions) to deliver a sharp, cutting, and scratchy rhythm tone.
+//	• Reggae: Clean single-coils or bright P90 pickups rolled slightly back on tone to give a short, percussive, woody chop.
+//  • Pop: Ultra-clean, modern single-coils or split-coil humbuckers engineered for a polished, pristine sound that fits perfectly in a mix.
 
 }
 
