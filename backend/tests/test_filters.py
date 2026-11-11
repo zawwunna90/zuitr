@@ -1,4 +1,6 @@
-"""Unit tests for the five hard limits."""
+"""
+Unit tests for the five hard limits.
+"""
 
 from __future__ import annotations
 
@@ -39,57 +41,60 @@ def limits() -> BuyerLimits:
     )
 
 
-# --- budget ----------------------------------------------------------
-
+###  budget 
+# budget max = 500
+# = 350 
 def test_guitar_under_budget_is_affordable(limits):
     assert within_budget(candidate(price=350.0), limits) is True
 
-
+# = 1000
 def test_guitar_over_budget_is_not_affordable(limits):
     assert within_budget(candidate(price=1000.0), limits) is False
 
-
+# = 500 (edge case)
 def test_guitar_same_budget_is_affordable(limits):
     """The budget is a ceiling the buyer chose, not a number to stay under."""
     assert within_budget(candidate(price=500.0), limits) is True
 
 
-# --- handedness ------------------------------------------------------
-
+###  handedness
+# = right-hand
 def test_right_handed_fit_right_handed_guitar(limits):
     assert fit_handedness(candidate(handedness="right"), limits) is True
 
-
+# = left-hand
 def test_right_handed_do_not_fit_left_handed_guitar(limits):
     assert fit_handedness(candidate(handedness="left"), limits) is False
 
-
+# = left-hand within budget with lefty
 def test_left_handed_fit_left_handed_guitar():
     lefty = BuyerLimits(budget_max=500.0, handedness="left", country_code="IE")
     assert fit_handedness(candidate(handedness="left"), lefty) is True
 
-
+# = left-hand within budget with righty
 def test_left_handed_do_not_fit_right_handed_guitar():
     lefty = BuyerLimits(budget_max=500.0, handedness="left", country_code="IE")
     assert fit_handedness(candidate(handedness="right"), lefty) is False
 
-
+# = both orientation within budget
 def test_guitar_built_in_both_orientations_suits_anyone(limits):
     lefty = BuyerLimits(budget_max=500.0, handedness="left", country_code="IE")
     assert fit_handedness(candidate(handedness="both"), limits) is True
     assert fit_handedness(candidate(handedness="both"), lefty) is True
 
 
-# --- strings ---------------------------------------------------------
+### strings 
 
+# strings 6
+# = 6
 def test_guitar_total_string_match_user_preferred_strings(limits):
     assert guitar_strings(candidate(string_count=6), limits) is True
 
-
+# = 7
 def test_guitar_total_string_do_not_match_user_preferred_string(limits):
     assert guitar_strings(candidate(string_count=7), limits) is False
 
-
+# = 7 string guitars
 def test_seven_string_buyer_gets_seven_strings():
     seven = BuyerLimits(
         budget_max=500.0, handedness="right", country_code="IE", string_count=7
@@ -98,28 +103,29 @@ def test_seven_string_buyer_gets_seven_strings():
     assert guitar_strings(candidate(string_count=6), seven) is False
 
 
-# --- delivery --------------------------------------------------------
+###  delivery 
 
+# = IE
 def test_an_offer_in_the_buyers_country_passes(limits):
     assert ships_to_country(candidate(country="IE"), limits) is True
 
-
+# = GB
 def test_an_offer_in_another_country_fails(limits):
     assert ships_to_country(candidate(country="GB"), limits) is False
 
-
+# = case sensitive
 def test_country_codes_are_compared_without_regard_to_case():
-    """A client could send "ie"; that is still Ireland."""
     lower = BuyerLimits(budget_max=500.0, handedness="right", country_code="ie")
     assert ships_to_country(candidate(country="IE"), lower) is True
 
 
-# --- scale length ----------------------------------------------------
+###  scale length 
 
+# = 24.75 (short-scale like traditional fender)
 def test_standard_tuning_has_no_minimum_scale(limits):
     assert fits_tuning(candidate(scale_length_in=24.75), limits) is True
 
-
+# = 25.5 (medium-scale for mid-tuning)
 def test_drop_c_needs_a_longer_scale():
     drop_c = BuyerLimits(
         budget_max=500.0, handedness="right", country_code="IE", tuning="drop_c"
@@ -127,23 +133,22 @@ def test_drop_c_needs_a_longer_scale():
     assert fits_tuning(candidate(scale_length_in=24.75), drop_c) is False
     assert fits_tuning(candidate(scale_length_in=25.5), drop_c) is True
 
-
+# = low tuning (drop b tuning)
 def test_a_scale_exactly_at_the_minimum_passes():
     drop_b = BuyerLimits(
         budget_max=500.0, handedness="right", country_code="IE", tuning="drop_b"
     )
     assert fits_tuning(candidate(scale_length_in=26.5), drop_b) is True
 
-
+# = fanfret
 def test_a_multiscale_neck_holds_any_tuning():
-    """Each string gets its own length, so the stated scale is not the point."""
     drop_b = BuyerLimits(
         budget_max=500.0, handedness="right", country_code="IE", tuning="drop_b"
     )
     fanned = candidate(scale_length_in=25.5, is_multiscale=True)
     assert fits_tuning(fanned, drop_b) is True
 
-
+# no mention tuning
 def test_an_unknown_tuning_has_no_minimum():
     odd = BuyerLimits(
         budget_max=500.0, handedness="right", country_code="IE", tuning="open_g"
@@ -151,7 +156,7 @@ def test_an_unknown_tuning_has_no_minimum():
     assert fits_tuning(candidate(scale_length_in=24.0), odd) is True
 
 
-# --- apply_hard_limits -----------------------------------------------
+###  apply_hard_limits 
 
 def test_only_candidates_passing_every_limit_survive(limits):
     survivors = apply_hard_limits(SAMPLE_CATALOGUE, limits)
@@ -173,18 +178,16 @@ def test_nothing_passing_gives_an_empty_list_rather_than_an_error():
     broke = BuyerLimits(budget_max=50.0, handedness="right", country_code="IE")
     assert apply_hard_limits(SAMPLE_CATALOGUE, broke) == []
 
-
 def test_the_original_list_is_not_modified(limits):
     before = len(SAMPLE_CATALOGUE)
     apply_hard_limits(SAMPLE_CATALOGUE, limits)
     assert len(SAMPLE_CATALOGUE) == before
 
 
-# --- rejection_reasons and near misses -------------------------------
+###  rejection_reasons and near misses 
 
 def test_a_candidate_passing_everything_has_no_reasons(limits):
     assert rejection_reasons(AFFORDABLE_RIGHT_HANDED, limits) == []
-
 
 def test_one_failed_limit_gives_one_reason(limits):
     assert rejection_reasons(TOO_EXPENSIVE, limits) == ["budget"]
@@ -210,7 +213,9 @@ def test_a_scale_failure_is_reported():
 
 
 def test_a_near_miss_fails_exactly_one_limit(limits):
+
     """What the results screen uses when nothing passes every limit."""
+
     models = sorted(n.candidate.guitar.model for n in near_misses(SAMPLE_CATALOGUE, limits))
     assert models == ["Expensive", "Lefty", "Seven", "UK stock"]
 
