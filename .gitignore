@@ -27,3 +27,6 @@ npm-debug.log*
 *.swo
 .idea/
 .vscode/
+
+# Vite cache
+frontend/.vite/
