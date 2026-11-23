@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="720" viewBox="0 0 1240 720" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#b9b3ac"/></marker>
+<marker id="aa" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#7a3b2e"/></marker>
+<marker id="ag" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#2d6a4a"/></marker>
+</defs>
+<rect width="1240" height="720" fill="#ffffff"/>
+<text x="40" y="52" font-size="27" font-weight="700" fill="#1b1a19">The recommendation algorithm</text>
+<text x="40" y="78" font-size="16" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Two stages. Hard limits decide what is possible; scoring decides what is best.</text>
+<rect x="40" y="110" width="220" height="110" rx="9" fill="#f4f2f0" stroke="#6b6762" stroke-width="1.6"/>
+<text x="150" y="140" font-size="17" fill="#1b1a19" text-anchor="middle" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Catalogue</text>
+<text x="150" y="165" font-size="13" fill="#6b6762" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">every offer that reaches</text>
+<text x="150" y="183" font-size="13" fill="#6b6762" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">the buyer's country</text>
+<text x="150" y="208" font-size="14" fill="#2f5496" text-anchor="middle" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">7 offers</text>
+<line x1="262" y1="165" x2="306" y2="165" stroke="#b9b3ac" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="310" y="110" width="340" height="300" rx="9" fill="#f6edea" stroke="#7a3b2e" stroke-width="2.2"/>
+<text x="480" y="140" font-size="17" fill="#1b1a19" text-anchor="middle" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Stage 1 — hard limits</text>
+<text x="480" y="162" font-size="12.5" fill="#7a3b2e" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-style="italic">fail any one and you are removed</text>
+<rect x="328" y="180" width="304" height="34" rx="6" fill="#ffffff" stroke="#7a3b2e" stroke-width="1.2"/>
+<text x="342" y="202" font-size="13" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">budget</text>
+<text x="622" y="202" font-size="12" fill="#6b6762" text-anchor="end" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">price ≤ what they can spend</text>
+<rect x="328" y="222" width="304" height="34" rx="6" fill="#ffffff" stroke="#7a3b2e" stroke-width="1.2"/>
+<text x="342" y="244" font-size="13" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">handedness</text>
+<text x="622" y="244" font-size="12" fill="#6b6762" text-anchor="end" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">right / left / both</text>
+<rect x="328" y="264" width="304" height="34" rx="6" fill="#ffffff" stroke="#7a3b2e" stroke-width="1.2"/>
+<text x="342" y="286" font-size="13" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">delivery</text>
+<text x="622" y="286" font-size="12" fill="#6b6762" text-anchor="end" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">an offer in their country</text>
+<rect x="328" y="306" width="304" height="34" rx="6" fill="#ffffff" stroke="#7a3b2e" stroke-width="1.2"/>
+<text x="342" y="328" font-size="13" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">strings</text>
+<text x="622" y="328" font-size="12" fill="#6b6762" text-anchor="end" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">6, 7 or 8 — not interchangeable</text>
+<rect x="328" y="348" width="304" height="34" rx="6" fill="#ffffff" stroke="#7a3b2e" stroke-width="1.2"/>
+<text x="342" y="370" font-size="13" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">scale</text>
+<text x="622" y="370" font-size="12" fill="#6b6762" text-anchor="end" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">long enough for the tuning</text>
+<text x="480" y="398" font-size="14" fill="#2f5496" text-anchor="middle" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">3 survive</text>
+<line x1="652" y1="260" x2="696" y2="260" stroke="#b9b3ac" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="700" y="110" width="340" height="300" rx="9" fill="#e8eef7" stroke="#2f5496" stroke-width="2.2"/>
+<text x="870" y="140" font-size="17" fill="#1b1a19" text-anchor="middle" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Stage 2 — scoring</text>
+<text x="870" y="162" font-size="12.5" fill="#2f5496" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif" font-style="italic">nothing is removed, only reordered</text>
+<rect x="718" y="182" width="304" height="74" rx="6" fill="#ffffff" stroke="#2f5496" stroke-width="1.2"/>
+<text x="732" y="206" font-size="14" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">genre fit</text>
+<text x="1008" y="206" font-size="15" fill="#2f5496" text-anchor="end" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">× 0.7</text>
+<text x="732" y="228" font-size="12" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">how well it suits what they play</text>
+<text x="732" y="246" font-size="11.5" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'SF Mono',Menlo,Consolas,monospace">0–100</text>
+<rect x="718" y="266" width="304" height="74" rx="6" fill="#ffffff" stroke="#2f5496" stroke-width="1.2"/>
+<text x="732" y="290" font-size="14" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">budget headroom</text>
+<text x="1008" y="290" font-size="15" fill="#2f5496" text-anchor="end" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">× 0.3</text>
+<text x="732" y="312" font-size="12" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">money left for an amp and cables</text>
+<text x="732" y="330" font-size="11.5" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'SF Mono',Menlo,Consolas,monospace">0–100</text>
+<text x="870" y="366" font-size="14" fill="#1b1a19" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">score = 0.7 · genre  +  0.3 · budget</text>
+<text x="870" y="390" font-size="12.5" fill="#6b6762" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">sort by score, then price, then name</text>
+<line x1="1042" y1="260" x2="1086" y2="260" stroke="#b9b3ac" stroke-width="1.8" marker-end="url(#a)"/>
+<rect x="1090" y="180" width="112" height="160" rx="9" fill="#e6f1ea" stroke="#2d6a4a" stroke-width="1.6"/>
+<text x="1146" y="212" font-size="17" fill="#1b1a19" text-anchor="middle" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Top 3</text>
+<text x="1146" y="240" font-size="12.5" fill="#6b6762" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">each with</text>
+<text x="1146" y="258" font-size="12.5" fill="#6b6762" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">its reasons</text>
+<text x="1146" y="296" font-size="12" fill="#2d6a4a" text-anchor="middle" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">→ retailer</text>
+<text x="1146" y="314" font-size="12" fill="#2d6a4a" text-anchor="middle" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">link</text>
+<rect x="310" y="450" width="730" height="110" rx="9" fill="#fbf2dd" stroke="#8a6410" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="330" y="480" font-size="16" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">If nothing survives stage 1</text>
+<text x="330" y="506" font-size="13.5" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">An empty screen tells the buyer nothing. Instead the engine collects the guitars that failed</text>
+<text x="330" y="526" font-size="13.5" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">exactly one limit and names it: “this one is €95 over your budget”. That turns a dead end</text>
+<text x="330" y="546" font-size="13.5" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">into a decision the buyer can actually make.</text>
+<line x1="480" y1="416" x2="480" y2="446" stroke="#8a6410" stroke-width="1.6" marker-end="url(#a)"/>
+<text x="40" y="612" font-size="16" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Why the split matters</text>
+<text x="40" y="638" font-size="14" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">A hard limit is a fact about the buyer, not a preference. A left-handed player cannot use a right-handed neck at any score,</text>
+<text x="40" y="660" font-size="14" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">so no amount of genre suitability should be able to promote it. Collapsing the two into one weighted number would allow exactly that.</text>
+<text x="40" y="690" font-size="13.5" fill="#7a3b2e" text-anchor="start" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Weight is deliberately scored rather than filtered: too many catalogue entries never publish one.</text>
+</svg>

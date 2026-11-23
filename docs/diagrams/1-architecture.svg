@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="880" viewBox="0 0 1240 880" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">
+<defs>
+<marker id="a" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#b9b3ac"/></marker>
+<marker id="aa" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#7a3b2e"/></marker>
+<marker id="ag" viewBox="0 0 10 8" refX="9" refY="4" markerWidth="9" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,4 L0,8 z" fill="#2d6a4a"/></marker>
+</defs>
+<rect width="1240" height="880" fill="#ffffff"/>
+<text x="40" y="52" font-size="27" font-weight="700" fill="#1b1a19">Zuitr — system architecture</text>
+<text x="40" y="78" font-size="16" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Each layer may only call the one below it. The domain calls nothing.</text>
+<rect x="300" y="110" width="640" height="92" rx="9" fill="#f4f2f0" stroke="#6b6762" stroke-width="1.6"/>
+<text x="322" y="140" font-size="19" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Browser — React client</text>
+<text x="918" y="140" font-size="13" fill="#6b6762" text-anchor="end" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">presentation</text>
+<text x="322" y="166" font-size="14" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'SF Mono',Menlo,Consolas,monospace">frontend/src/App.jsx   —  questionnaire + results</text>
+<text x="322" y="187" font-size="14" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'SF Mono',Menlo,Consolas,monospace">frontend/src/api.js    —  the only file holding a URL</text>
+<line x1="620.0" y1="202" x2="620.0" y2="243" stroke="#b9b3ac" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="634.0" y="228" font-size="13" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">HTTP · JSON</text>
+<rect x="300" y="245" width="640" height="92" rx="9" fill="#e8eef7" stroke="#2f5496" stroke-width="1.6"/>
+<text x="322" y="275" font-size="19" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Flask API</text>
+<text x="918" y="275" font-size="13" fill="#2f5496" text-anchor="end" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">web</text>
+<text x="322" y="301" font-size="14" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'SF Mono',Menlo,Consolas,monospace">api/routes.py    GET /api/genres · POST /api/recommendations</text>
+<text x="322" y="322" font-size="14" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'SF Mono',Menlo,Consolas,monospace">api/schemas.py   —  validates every field before anything runs</text>
+<line x1="620.0" y1="337" x2="620.0" y2="378" stroke="#b9b3ac" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="634.0" y="363" font-size="13" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">calls</text>
+<rect x="300" y="380" width="640" height="186" rx="9" fill="#f6edea" stroke="#7a3b2e" stroke-width="2.4"/>
+<text x="322" y="410" font-size="19" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Domain — the business rules</text>
+<text x="918" y="410" font-size="13" fill="#7a3b2e" text-anchor="end" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">no framework · no driver</text>
+<rect x="322" y="428" width="140" height="60" rx="7" fill="#ffffff" stroke="#7a3b2e" stroke-width="1.3"/>
+<text x="392" y="452" font-size="13" fill="#1b1a19" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">models.py</text>
+<text x="392" y="472" font-size="12" fill="#6b6762" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">the data shapes</text>
+<rect x="474" y="428" width="140" height="60" rx="7" fill="#ffffff" stroke="#7a3b2e" stroke-width="1.3"/>
+<text x="544" y="452" font-size="13" fill="#1b1a19" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">filters.py</text>
+<text x="544" y="472" font-size="12" fill="#6b6762" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">5 hard limits</text>
+<rect x="626" y="428" width="140" height="60" rx="7" fill="#ffffff" stroke="#7a3b2e" stroke-width="1.3"/>
+<text x="696" y="452" font-size="13" fill="#1b1a19" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">scoring.py</text>
+<text x="696" y="472" font-size="12" fill="#6b6762" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">rank + reasons</text>
+<rect x="778" y="428" width="140" height="60" rx="7" fill="#ffffff" stroke="#7a3b2e" stroke-width="1.3"/>
+<text x="848" y="452" font-size="13" fill="#1b1a19" text-anchor="middle" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">engine.py</text>
+<text x="848" y="472" font-size="12" fill="#6b6762" text-anchor="middle" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">orchestration</text>
+<text x="322" y="518" font-size="14" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Plain functions over plain data. Nothing here opens a</text>
+<text x="322" y="538" font-size="14" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">connection, so 107 of the 126 tests need no database.</text>
+<text x="322" y="556" font-size="13" fill="#7a3b2e" text-anchor="start" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">This is the layer to talk about in the viva.</text>
+<line x1="620.0" y1="568" x2="620.0" y2="609" stroke="#b9b3ac" stroke-width="1.8" marker-end="url(#a)"/>
+<text x="634.0" y="594" font-size="13" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">reads through</text>
+<rect x="300" y="611" width="640" height="76" rx="9" fill="#e6f1ea" stroke="#2d6a4a" stroke-width="1.6"/>
+<text x="322" y="641" font-size="19" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">Repository — an interface, not a class</text>
+<text x="918" y="641" font-size="13" fill="#2d6a4a" text-anchor="end" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">abstraction</text>
+<text x="322" y="667" font-size="14" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'SF Mono',Menlo,Consolas,monospace">repository/base.py   candidates_for_country()  ·  genre_codes()</text>
+<rect x="140" y="742" width="400" height="74" rx="9" fill="#ffffff" stroke="#2d6a4a" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="160" y="768" font-size="15" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">repository/postgres.py</text>
+<text x="160" y="790" font-size="13" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">psycopg · parameterised queries only</text>
+<text x="160" y="808" font-size="12" fill="#2d6a4a" text-anchor="start" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">used by the running application</text>
+<rect x="700" y="742" width="400" height="74" rx="9" fill="#ffffff" stroke="#2d6a4a" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="720" y="768" font-size="15" fill="#1b1a19" text-anchor="start" font-weight="700" font-family="'SF Mono',Menlo,Consolas,monospace">tests/fake_repository.py</text>
+<text x="720" y="790" font-size="13" fill="#6b6762" text-anchor="start" font-weight="400" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">a Python list held in memory</text>
+<text x="720" y="808" font-size="12" fill="#2d6a4a" text-anchor="start" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">used by the tests</text>
+<line x1="340" y1="742" x2="400" y2="689" stroke="#2d6a4a" stroke-width="1.5" marker-end="url(#ag)" stroke-dasharray="5 4"/>
+<line x1="900" y1="742" x2="840" y2="689" stroke="#2d6a4a" stroke-width="1.5" marker-end="url(#ag)" stroke-dasharray="5 4"/>
+<text x="620" y="716" font-size="13" fill="#2d6a4a" text-anchor="middle" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">both implement it — which is why the same engine runs against either</text>
+<rect x="140" y="848" width="400" height="0" rx="9" fill="#fff" stroke="#fff" stroke-width="1.6"/>
+<ellipse cx="340" cy="862" rx="118" ry="14" fill="#e8eef7" stroke="#2f5496" stroke-width="1.6"/>
+<text x="340" y="867" font-size="13" fill="#1b1a19" text-anchor="middle" font-weight="600" font-family="'Segoe UI',system-ui,-apple-system,Helvetica,Arial,sans-serif">PostgreSQL · 23 tables</text>
+<line x1="340" y1="816" x2="340" y2="845" stroke="#b9b3ac" stroke-width="1.5" marker-end="url(#a)"/>
+</svg>
