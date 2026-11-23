@@ -1,13 +1,3 @@
-"""Turning HTTP input into domain objects, and domain objects into JSON.
-
-Kept apart from the routes so that validation is testable on its own, and
-so the domain never learns what a request body looks like.
-
-NFR-7: every field is checked before use. A request that fails any check
-raises InvalidRequest, which the route turns into 400 with a message the
-client can show. Nothing unvalidated reaches the engine or the database.
-"""
-
 from __future__ import annotations
 
 from typing import Any, Dict, List

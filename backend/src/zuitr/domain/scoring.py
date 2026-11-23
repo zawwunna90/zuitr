@@ -1,33 +1,3 @@
-"""Scoring and ranking: the second stage of the recommendation engine.
-
-The hard limits in filters.py decide which guitars a buyer *can* use. This
-decides the order of the ones that are left, and -- just as importantly --
-produces the sentence shown beside each guitar saying why it is there.
-
-Two factors for user story 1, because the story asks about two things:
-
-    genre fit   how well the instrument suits what the buyer plays
-    budget fit  how much of the budget is left afterwards
-
-Genre carries most of the weight. The project's own design decision is
-that the main risk for a first-time, tight-budget buyer is a genre/gear
-mismatch -- an instrument that cannot make the sound they want -- not
-overspending by thirty euro.
-
-Budget is scored so that money LEFT OVER counts in a guitar's favour. A
-first guitar is rarely the whole purchase: an amplifier, a lead, a strap
-and a tuner still have to come out of the same money. A guitar that eats
-the entire budget leaves the buyer unable to hear it.
-
-NFR-17: the number used for ranking and the sentence shown to the buyer
-are produced by the same function, from the same value, so the system
-cannot explain one thing and rank by another.
-
-Known limitation, for the evaluation chapter: nothing here models build
-quality, so two guitars at the same genre fit are separated only by
-price. Fit scores are curated judgements, not measurements.
-"""
-
 from __future__ import annotations
 
 from typing import List
@@ -76,6 +46,7 @@ def _genre_phrase(fit: float) -> str:
     if fit >= 40:
         return "a workable match for"
     return "a weak match for"
+# to add better phrase for matching
 
 
 def score_candidate(

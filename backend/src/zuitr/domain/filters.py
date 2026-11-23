@@ -1,26 +1,3 @@
-"""Hard limits: the first stage of the recommendation engine.
-
-FR-19: any guitar that breaks a hard limit is dropped. A hard limit is a
-fact about the buyer that makes an instrument unusable, not merely a worse
-fit -- a left-handed player cannot play a right-handed neck at all.
-
-There are five:
-
-    budget      the price is above what the buyer can spend
-    handedness  the neck is the wrong way round
-    delivery    no offer reaches the buyer's country
-    strings     the wrong number of strings
-    scale       the neck is too short to hold the chosen tuning
-
-Every check has the same ``(candidate, limits)`` signature, which is what
-lets ``apply_hard_limits`` run all five in one comprehension instead of a
-wall of ``and``.
-
-Weight is not a hard limit: too many catalogue entries never publish one,
-so filtering on it would silently delete good guitars. It is scored
-instead, in scoring.py.
-"""
-
 from __future__ import annotations
 
 from typing import Iterable, List

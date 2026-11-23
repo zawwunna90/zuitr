@@ -1,0 +1,88 @@
+-- Models
+
+Domain types for the recommendation engine.
+
+These are plain data holders with no logic and no database connection.
+Everything the engine does is a function over these shapes, which is what
+lets the whole engine be unit tested without PostgreSQL running.
+
+Notes for someone coming from Java:
+
+* ``@dataclass`` writes the constructor, ``equals`` and ``toString``.  It
+  is close to a Java ``record``.
+* ``frozen=True`` makes instances immutable, so no function can quietly
+  edit a catalogue row while a recommendation is being worked out.
+* ``Optional[float]`` means "a float or None".  None is Python's null.
+* Type hints are not enforced at runtime -- they are for the reader, the
+  editor and tools like mypy.
+
+-- Scoring
+
+Scoring and ranking: the second stage of the recommendation engine.
+
+The hard limits in filters.py decide which guitars a buyer *can* use. This
+decides the order of the ones that are left, and -- just as importantly --
+produces the sentence shown beside each guitar saying why it is there.
+
+Two factors for user story 1, because the story asks about two things:
+
+    genre fit   how well the instrument suits what the buyer plays
+    budget fit  how much of the budget is left afterwards
+
+Genre carries most of the weight. The project's own design decision is
+that the main risk for a first-time, tight-budget buyer is a genre/gear
+mismatch -- an instrument that cannot make the sound they want -- not
+overspending by thirty euro.
+
+Budget is scored so that money LEFT OVER counts in a guitar's favour. A
+first guitar is rarely the whole purchase: an amplifier, a lead, a strap
+and a tuner still have to come out of the same money. A guitar that eats
+the entire budget leaves the buyer unable to hear it.
+
+NFR-17: the number used for ranking and the sentence shown to the buyer
+are produced by the same function, from the same value, so the system
+cannot explain one thing and rank by another.
+
+Known limitation, for the evaluation chapter: nothing here models build
+quality, so two guitars at the same genre fit are separated only by
+price. Fit scores are curated judgements, not measurements.
+
+-- Engine
+
+The recommendation engine: the one entry point the web layer calls.
+
+It does four things in order:
+
+    1. ask the repository for every candidate that can reach the buyer
+    2. drop the ones that break a hard limit          (filters.py)
+    3. score and order what is left                   (scoring.py)
+    4. if nothing survived, gather the near misses    (UC-1)
+
+Nothing here opens a database connection or knows what HTTP is. It is
+handed a CatalogueRepository and returns a Recommendation; the Flask
+route turns that into JSON, and the tests hand it a list in memory.
+
+-- Filters
+
+Hard limits: the first stage of the recommendation engine.
+
+FR-19: any guitar that breaks a hard limit is dropped. A hard limit is a
+fact about the buyer that makes an instrument unusable, not merely a worse
+fit -- a left-handed player cannot play a right-handed neck at all.
+
+There are five:
+
+    budget      the price is above what the buyer can spend
+    handedness  the neck is the wrong way round
+    delivery    no offer reaches the buyer's country
+    strings     the wrong number of strings
+    scale       the neck is too short to hold the chosen tuning
+
+Every check has the same ``(candidate, limits)`` signature, which is what
+lets ``apply_hard_limits`` run all five in one comprehension instead of a
+wall of ``and``.
+
+Weight is not a hard limit: too many catalogue entries never publish one,
+so filtering on it would silently delete good guitars. It is scored
+instead, in scoring.py.
+

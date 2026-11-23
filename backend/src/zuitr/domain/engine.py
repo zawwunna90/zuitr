@@ -1,17 +1,3 @@
-"""The recommendation engine: the one entry point the web layer calls.
-
-It does four things in order:
-
-    1. ask the repository for every candidate that can reach the buyer
-    2. drop the ones that break a hard limit          (filters.py)
-    3. score and order what is left                   (scoring.py)
-    4. if nothing survived, gather the near misses    (UC-1)
-
-Nothing here opens a database connection or knows what HTTP is. It is
-handed a CatalogueRepository and returns a Recommendation; the Flask
-route turns that into JSON, and the tests hand it a list in memory.
-"""
-
 from __future__ import annotations
 
 import time

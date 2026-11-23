@@ -1,10 +1,3 @@
-"""The Flask application.
-
-The route is deliberately thin: validate, call the engine, serialise. Every
-decision worth testing lives in the domain layer, which is why these tests
-are about HTTP status codes rather than about guitars.
-"""
-
 from __future__ import annotations
 
 from flask import Blueprint, Flask, jsonify, request

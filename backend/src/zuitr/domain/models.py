@@ -1,27 +1,10 @@
-"""Domain types for the recommendation engine.
-
-These are plain data holders with no logic and no database connection.
-Everything the engine does is a function over these shapes, which is what
-lets the whole engine be unit tested without PostgreSQL running.
-
-Notes for someone coming from Java:
-
-* ``@dataclass`` writes the constructor, ``equals`` and ``toString``.  It
-  is close to a Java ``record``.
-* ``frozen=True`` makes instances immutable, so no function can quietly
-  edit a catalogue row while a recommendation is being worked out.
-* ``Optional[float]`` means "a float or None".  None is Python's null.
-* Type hints are not enforced at runtime -- they are for the reader, the
-  editor and tools like mypy.
-"""
-
 from __future__ import annotations
 
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Dict, List, Optional
 
-
+# data class for guitar
 @dataclass(frozen=True)
 class Guitar:
     """One instrument's specification.
@@ -53,7 +36,7 @@ class Guitar:
     def name(self) -> str:
         return f"{self.brand} {self.model}"
 
-
+# dataclass for offer
 @dataclass(frozen=True)
 class Offer:
     """One shop's price for one guitar in one country."""
@@ -67,7 +50,7 @@ class Offer:
     in_stock: bool = True
     price_checked_at: Optional[date] = None
 
-
+# dataclass for candidate
 @dataclass(frozen=True)
 class Candidate:
     """A guitar paired with the offer being considered for this buyer.
@@ -95,7 +78,7 @@ class Candidate:
     def name(self) -> str:
         return self.guitar.name
 
-
+# dataclass for buyerLimits
 @dataclass(frozen=True)
 class BuyerLimits:
     """The hard limits, taken from the buyer's answers.
@@ -112,7 +95,7 @@ class BuyerLimits:
     string_count: int = 6
     tuning: str = "e_standard"
 
-
+#dataclass for buyerPreferences
 @dataclass(frozen=True)
 class BuyerPreferences:
     """The soft signals: what the buyer wants, rather than what they need.
@@ -123,7 +106,7 @@ class BuyerPreferences:
 
     genres: List[str] = field(default_factory=list)
 
-
+# dataclass for reason
 @dataclass(frozen=True)
 class Reason:
     """One sentence explaining part of a guitar's position in the ranking.
@@ -137,7 +120,7 @@ class Reason:
     text: str                # what the buyer reads
     contribution: float      # how much this moved the score
 
-
+# dataclass for scoredCandidate
 @dataclass(frozen=True)
 class ScoredCandidate:
     """A candidate with its score and the reasons for it."""
@@ -150,7 +133,7 @@ class ScoredCandidate:
     def name(self) -> str:
         return self.candidate.name
 
-
+# dataclass for near miss
 @dataclass(frozen=True)
 class NearMiss:
     """A guitar that failed exactly one hard limit.

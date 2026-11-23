@@ -1,6 +1,4 @@
-"""
-Database settings, read from the environment.
-"""
+# Database settings, read from the environment.
 
 from __future__ import annotations
 
