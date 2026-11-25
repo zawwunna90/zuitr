@@ -1,15 +1,9 @@
--- =====================================================================
 -- Zuitr -- development seed data.
---
+
 --     psql -d zuitr -f postgres/seed.sql
---
+
 -- Re-runnable: it clears the catalogue tables first.
---
--- PROVENANCE. Price, body/neck/fingerboard wood, scale length, fret count
--- and pickup layout for every guitar below were read from that guitar's
--- Thomann Ireland product page on 2026-11-02; each row carries its
--- source_url and spec_checked_at, per the catalogue requirement.
---
+
 -- These fields are NOT from the retailer page and are curator judgements
 -- pending review:
 --   * pickup_output (low/medium/high) -- inferred from the pickup model
@@ -18,16 +12,15 @@
 --   * every guitar_genre.fit_score
 -- They are marked here so the evaluation chapter can say which parts of
 -- the catalogue are sourced and which are editorial.
---
--- Prices change. Re-check before any demonstration.
--- =====================================================================
+
+-- *** Prices change. Re-check before any demonstration.
+
 
 TRUNCATE guitar, genre, guitar_genre, guitar_spec, country, retailer,
-         retailer_country, offer, question, question_depth, option
+         retailer_country, offer, question, question_depth, option, attribute
     RESTART IDENTITY CASCADE;
 
-
--- --- geography -------------------------------------------------------
+-- geography
 
 INSERT INTO country (iso_code, country_name, currency_code) VALUES
     ('IE', 'Ireland',        'EUR'),
@@ -42,8 +35,7 @@ SELECT r.retailer_id, c.iso_code
 FROM retailer r CROSS JOIN country c
 WHERE r.name = 'Thomann';
 
-
--- --- genres ----------------------------------------------------------
+-- genres
 
 INSERT INTO genre (code, name, description) VALUES
     ('metal',   'Metal',         'High-output pickups and a neck that holds low tunings.'),
@@ -53,8 +45,7 @@ INSERT INTO genre (code, name, description) VALUES
     ('jazz',    'Jazz',          'Smooth, round tone with little distortion.'),
     ('country', 'Country',       'Sharp, snappy attack and clear note separation.');
 
-
--- --- guitars ---------------------------------------------------------
+-- guitars
 
 INSERT INTO guitar (
     brand, model, handedness, body_type, body_shape, body_material,
@@ -64,60 +55,60 @@ INSERT INTO guitar (
     fingerboard_material, fingerboard_radius, string_count, is_multiscale,
     source_url, spec_checked_at
 ) VALUES
--- 1. Budget all-rounder. The standard first-guitar recommendation.
-('Yamaha', 'Pacifica 112V', 'right', 'solid', 's_type', 'alder',
- 'HSS', 'medium', 'mixed', FALSE, 'alnico',
- 'vintage_trem', 'bolt_on', 'maple', NULL,
- 25.5, 22, NULL, 'rosewood', NULL, 6, FALSE,
- 'https://www.thomann.ie/yamaha_pacifica_112v_vw_rl.htm', DATE '2026-11-02'),
+    -- 1. Budget all-rounder. The standard first-guitar recommendation.
+    ('Yamaha', 'Pacifica 112V', 'right', 'solid', 's_type', 'alder',
+    'HSS', 'medium', 'mixed', FALSE, 'alnico',
+    'vintage_trem', 'bolt_on', 'maple', NULL,
+    25.5, 22, NULL, 'rosewood', NULL, 6, FALSE,
+    'https://www.thomann.ie/yamaha_pacifica_112v_vw_rl.htm', DATE '2026-11-02'),
 
--- 2. Single coils: the bright, clean end of the catalogue.
-('Squier', 'Classic Vibe 60s Stratocaster', 'right', 'solid', 's_type', 'nyatoh',
- 'SSS', 'low', 'single_coil', FALSE, 'alnico',
- 'vintage_trem', 'bolt_on', 'maple', NULL,
- 25.5, 21, NULL, 'indian_laurel', NULL, 6, FALSE,
- 'https://www.thomann.ie/fender_classic_vibe_60s_strat_car.htm', DATE '2026-11-02'),
+    -- 2. Single coils: the bright, clean end of the catalogue.
+    ('Squier', 'Classic Vibe 60s Stratocaster', 'right', 'solid', 's_type', 'nyatoh',
+    'SSS', 'low', 'single_coil', FALSE, 'alnico',
+    'vintage_trem', 'bolt_on', 'maple', NULL,
+    25.5, 21, NULL, 'indian_laurel', NULL, 6, FALSE,
+    'https://www.thomann.ie/fender_classic_vibe_60s_strat_car.htm', DATE '2026-11-02'),
 
--- 3. Fixed bridge, 24 frets, hot humbuckers -- the metal entry point.
-('Ibanez', 'RG421EX', 'right', 'solid', 'modern', 'meranti',
- 'HH', 'high', 'humbucker', FALSE, NULL,
- 'fixed', 'bolt_on', 'maple', 'Wizard III',
- 25.5, 24, NULL, 'jatoba', NULL, 6, FALSE,
- 'https://www.thomann.ie/ibanez_rg421ex_bkf.htm', DATE '2026-11-02'),
+    -- 3. Fixed bridge, 24 frets, hot humbuckers -- the metal entry point.
+    ('Ibanez', 'RG421EX', 'right', 'solid', 'modern', 'meranti',
+    'HH', 'high', 'humbucker', FALSE, NULL,
+    'fixed', 'bolt_on', 'maple', 'Wizard III',
+    25.5, 24, NULL, 'jatoba', NULL, 6, FALSE,
+    'https://www.thomann.ie/ibanez_rg421ex_bkf.htm', DATE '2026-11-02'),
 
--- 4. Set neck, short scale, mahogany -- the warm rock/blues voice.
-('Epiphone', 'Les Paul Standard 60s', 'right', 'solid', 'lp_type', 'mahogany',
- 'HH', 'medium', 'humbucker', FALSE, NULL,
- 'fixed', 'set_neck', 'mahogany', NULL,
- 24.75, 22, NULL, 'rosewood', 12.0, 6, FALSE,
- 'https://www.thomann.ie/epiphone_les_paul_standard_60s_ebony_634376.htm', DATE '2026-11-02'),
+    -- 4. Set neck, short scale, mahogany -- the warm rock/blues voice.
+    ('Epiphone', 'Les Paul Standard 60s', 'right', 'solid', 'lp_type', 'mahogany',
+    'HH', 'medium', 'humbucker', FALSE, NULL,
+    'fixed', 'set_neck', 'mahogany', NULL,
+    24.75, 22, NULL, 'rosewood', 12.0, 6, FALSE,
+    'https://www.thomann.ie/epiphone_les_paul_standard_60s_ebony_634376.htm', DATE '2026-11-02'),
 
--- 5. LEFT-HANDED. Proves the handedness limit removes right-handed stock
---    for a left-handed buyer, and vice versa.
-('Harley Benton', 'TE-52 NA LH Vintage Series', 'left', 'solid', 't_type', 'american_ash',
- 'SS', 'low', 'single_coil', FALSE, 'alnico',
- 'fixed', 'bolt_on', 'maple', NULL,
- 25.5, 21, NULL, 'maple', NULL, 6, FALSE,
- 'https://www.thomann.ie/harley_benton_te_52_na_lh_vintage_series.htm', DATE '2026-11-02'),
+    -- 5. LEFT-HANDED. Proves the handedness limit removes right-handed stock
+    --    for a left-handed buyer, and vice versa.
+    ('Harley Benton', 'TE-52 NA LH Vintage Series', 'left', 'solid', 't_type', 'american_ash',
+    'SS', 'low', 'single_coil', FALSE, 'alnico',
+    'fixed', 'bolt_on', 'maple', NULL,
+    25.5, 21, NULL, 'maple', NULL, 6, FALSE,
+    'https://www.thomann.ie/harley_benton_te_52_na_lh_vintage_series.htm', DATE '2026-11-02'),
 
--- 6. SEVEN STRING. Proves the string-count limit.
-('Ibanez', 'GRG7221QA', 'right', 'solid', 'modern', 'poplar',
- 'HH', 'medium', 'humbucker', FALSE, NULL,
- 'fixed', 'bolt_on', 'maple', NULL,
- 25.5, 24, NULL, 'new_zealand_pine', NULL, 7, FALSE,
- 'https://www.thomann.ie/ibanez_grg7221qa_tks.htm', DATE '2026-11-02'),
+    -- 6. SEVEN STRING. Proves the string-count limit.
+    ('Ibanez', 'GRG7221QA', 'right', 'solid', 'modern', 'poplar',
+    'HH', 'medium', 'humbucker', FALSE, NULL,
+    'fixed', 'bolt_on', 'maple', NULL,
+    25.5, 24, NULL, 'new_zealand_pine', NULL, 7, FALSE,
+    'https://www.thomann.ie/ibanez_grg7221qa_tks.htm', DATE '2026-11-02'),
 
--- 7. SEVEN STRING, MULTISCALE. Proves the fanned-fret exemption in the
---    scale-length limit: 686mm on the 7th string down to 648mm on the 1st.
---    scale_length_in holds the longest (bass-side) scale, 686mm = 27".
-('Ibanez', 'RGMS7 Multiscale', 'right', 'solid', 'modern', 'nyatoh',
- 'HH', 'high', 'humbucker', FALSE, NULL,
- 'fixed', 'bolt_on', 'maple_walnut_laminate', 'Wizard II-7',
- 27.0, 24, NULL, 'jatoba', NULL, 7, TRUE,
- 'https://www.thomann.ie/ibanez_rgms7_bk_multiscale.htm', DATE '2026-11-02');
+    -- 7. SEVEN STRING, MULTISCALE. Proves the fanned-fret exemption in the
+    --    scale-length limit: 686mm on the 7th string down to 648mm on the 1st.
+    --    scale_length_in holds the longest (bass-side) scale, 686mm = 27".
+    ('Ibanez', 'RGMS7 Multiscale', 'right', 'solid', 'modern', 'nyatoh',
+    'HH', 'high', 'humbucker', FALSE, NULL,
+    'fixed', 'bolt_on', 'maple_walnut_laminate', 'Wizard II-7',
+    27.0, 24, NULL, 'jatoba', NULL, 7, TRUE,
+    'https://www.thomann.ie/ibanez_rgms7_bk_multiscale.htm', DATE '2026-11-02');
 
 
--- --- offers (Thomann, Ireland, EUR, checked 2026-11-02) --------------
+-- offers (Thomann, Ireland, EUR, checked 2026-11-02)
 
 INSERT INTO offer (guitar_id, retailer_id, country_code, price, currency_code,
                    product_url, in_stock, price_checked_at)
@@ -136,7 +127,7 @@ JOIN guitar g   ON g.model = v.model
 JOIN retailer r ON r.name = 'Thomann';
 
 
--- --- genre fit (0-100, curator judgement) ----------------------------
+-- genre fit (0-100, curator judgement)
 
 INSERT INTO guitar_genre (guitar_id, genre_id, fit_score)
 SELECT g.guitar_id, ge.genre_id, v.fit
@@ -173,7 +164,7 @@ JOIN guitar g  ON g.model = v.model
 JOIN genre ge  ON ge.code = v.genre_code;
 
 
--- --- extra specs worth keeping but never filtered on -----------------
+-- extra specs worth keeping but never filtered on
 
 INSERT INTO guitar_spec (guitar_id, spec_key, spec_value)
 SELECT g.guitar_id, v.k, v.val
@@ -190,7 +181,7 @@ FROM (VALUES
 JOIN guitar g ON g.model = v.model;
 
 
--- --- the three questions user story 1 needs --------------------------
+-- the three questions user story 1 needs
 
 INSERT INTO question (code, question_text, help_text, requires_ownership,
                       input_type, sort_order) VALUES
@@ -204,7 +195,7 @@ INSERT INTO question (code, question_text, help_text, requires_ownership,
      'Pick as many as you like. This decides which guitars come top, not which are shown.',
      FALSE, 'multi_select', 3);
 
--- All three are asked at every explanation depth: they are the minimum
+-- all three are asked at every explanation depth: they are the minimum
 -- needed to produce a shortlist at all.
 INSERT INTO question_depth (question_id, depth)
 SELECT q.question_id, d.depth
@@ -222,7 +213,7 @@ FROM (VALUES
 ) AS v(code, label, val, gloss, ord)
 JOIN question q ON q.code = v.code;
 
--- The genre options mirror the genre table, so the question cannot offer
+-- the genre options mirror the genre table, so the question cannot offer
 -- a style the catalogue knows nothing about.
 INSERT INTO option (question_id, label, option_value, glossary_text, sort_order)
 SELECT q.question_id, ge.name, ge.code, ge.description,
