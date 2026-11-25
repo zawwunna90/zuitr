@@ -168,29 +168,29 @@ JOIN genre ge  ON ge.code = v.genre_code;
 
 INSERT INTO attribute (code, label, data_type, applied_to) 
 VALUES
-    ('pickup_output',  'Pickup output',  'text',    'guitar'),
-    ('pickup_type',    'Pickup type',    'text',    'guitar'),
-    ('pickup_active',  'Active pickups', 'boolean', 'guitar'),
-    ('bridge_type',    'Bridge type',    'text',    'guitar'),
-    ('neck_joint',     'Neck joint',     'text',    'guitar'),
-    ('body_type',      'Body type',      'text',    'guitar'),
-    ('body_material',  'Body wood',      'text',    'guitar'),
-    ('fret_count',     'Fret count',     'number',  'guitar'),
-    ('neck_scale_length_inches', 'Scale length', 'number', 'guitar');
+    ('pickup_output', 'Pickup output', 'text', 'guitar'),
+    ('pickup_type', 'Pickup type', 'text', 'guitar'),
+    ('pickup_active', 'Active pickups', 'boolean', 'guitar'),
+    ('bridge_type', 'Bridge type', 'text', 'guitar'),
+    ('neck_joint', 'Neck joint', 'text', 'guitar'),
+    ('body_type',  'Body type', 'text', 'guitar'),
+    ('body_material','Body wood',  'text', 'guitar'),
+    ('fret_count', 'Fret count', 'number', 'guitar'),
+    ('neck_scale_length_inches','Scale length', 'number', 'guitar');
 
 -- extra specs worth keeping but never filtered on
 
 INSERT INTO guitar_spec (guitar_id, spec_key, spec_value)
 SELECT g.guitar_id, v.k, v.val
 FROM (VALUES
-    ('RGMS7 Multiscale','scale_range','686 mm (7th string) to 648 mm (1st string)'),
-    ('RGMS7 Multiscale','nut_width','48 mm'),
-    ('RGMS7 Multiscale','bridge_model','Mono Rail'),
-    ('RG421EX','pickup_model','Ibanez Quantum humbuckers'),
-    ('GRG7221QA','pickup_model','Ibanez Infinity R humbuckers'),
-    ('Les Paul Standard 60s','pickup_model','ProBucker 2 (neck) / ProBucker 3 (bridge)'),
-    ('Pacifica 112V','wiring','5-way switch, push-pull coil tap'),
-    ('TE-52 NA LH Vintage Series','pickup_model','Roswell TEA Alnico-5 single coils')
+    ('RGMS7 Multiscale', 'scale_range', '686 mm (7th string) to 648 mm (1st string)'),
+    ('RGMS7 Multiscale', 'nut_width', '48 mm'),
+    ('RGMS7 Multiscale', 'bridge_model',' Mono Rail'),
+    ('RG421EX', 'pickup_model', 'Ibanez Quantum humbuckers'),
+    ('GRG7221QA', 'pickup_model', 'Ibanez Infinity R humbuckers'),
+    ('Les Paul Standard 60s', 'pickup_model', 'ProBucker 2 (neck) / ProBucker 3 (bridge)'),
+    ('Pacifica 112V', 'wiring', '5-way switch, push-pull coil tap'),
+    ('TE-52 NA LH Vintage Series', 'pickup_model', 'Roswell TEA Alnico-5 single coils')
 ) AS v(model, k, val)
 JOIN guitar g ON g.model = v.model;
 
@@ -232,3 +232,16 @@ SELECT q.question_id, ge.name, ge.code, ge.description,
        ROW_NUMBER() OVER (ORDER BY ge.genre_id)
 FROM question q CROSS JOIN genre ge
 WHERE q.code = 'S3';
+
+-- reason for an answer favor the guitar (NFR-17)
+
+INSERT INTO option_factor (option_id, attribute_id, target_value, weight, rank, explanation, is_disputed) 
+SELECT o.option_id, a.attribute_id, v.target, v.weight, v.order, v.reason, v.disputed
+FROM (VALUES
+    ('metal', 'pickup_output', 'high', 30, 1, 'High-output pickups keep individual notes defined under heavy distortion, where lower-output pickups turn muddy.', FALSE),
+    ('metal', 'pickup_type', 'humbucker', 20, 2, 'Humbuckers cancel the mains hum that single coils amplify at high gain.', FALSE),
+    ('metal', 'body_material', 'mahogany', 10, 3, 'Mahogany is often said to add low-end warmth. The evidence that body wood affects the tone of a solid-body electric is contested, so this counts for very little here.', TRUE),
+) AS v(genre, attr, target, weight, reason, disputed)
+JOIN question q ON q.code = 'S3',
+JOIN option o ON o.question_id = q.question_id AND o.option_value = v.genre,
+JOIN attribute a ON a.code = v.attr ;
