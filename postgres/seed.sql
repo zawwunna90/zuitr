@@ -175,7 +175,7 @@ VALUES
     ('neck_joint',     'Neck joint',     'text',    'guitar'),
     ('body_type',      'Body type',      'text',    'guitar'),
     ('body_material',  'Body wood',      'text',    'guitar'),
-    ('fret_count',     'Fret count',     'number',  'guitar')
+    ('fret_count',     'Fret count',     'number',  'guitar'),
     ('neck_scale_length_inches', 'Scale length', 'number', 'guitar');
 
 -- extra specs worth keeping but never filtered on
