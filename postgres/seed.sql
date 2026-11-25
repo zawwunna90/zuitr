@@ -163,6 +163,18 @@ FROM (VALUES
 JOIN guitar g  ON g.model = v.model
 JOIN genre ge  ON ge.code = v.genre_code;
 
+-- the attributes a recommendation can be justified by 
+-- keeping vocalbulary in table instead of hard-coded the names so it doesn't need to change the code when new line added.
+
+INSERT INTO attribute (code, lable, data_type, applied_to) VALUES
+
+('pickup_output',  'Pickup output',  'text',    'guitar'),
+('pickup_type',    'Pickup type',    'text',    'guitar'),
+('pickup_active',  'Active pickups', 'boolean', 'guitar'),
+('bridge_type',    'Bridge type',    'text',    'guitar'),
+('neck_joint',     'Neck joint',     'text',    'guitar'),
+('body_type',      'Body type',      'text',    'guitar'),
+('body_material',  'Body wood',      'text',    'guitar');
 
 -- extra specs worth keeping but never filtered on
 
@@ -195,8 +207,7 @@ INSERT INTO question (code, question_text, help_text, requires_ownership,
      'Pick as many as you like. This decides which guitars come top, not which are shown.',
      FALSE, 'multi_select', 3);
 
--- all three are asked at every explanation depth: they are the minimum
--- needed to produce a shortlist at all.
+-- all three are asked at every explanation depth: they are the minimum needed to produce a shortlist at all.
 INSERT INTO question_depth (question_id, depth)
 SELECT q.question_id, d.depth
 FROM question q
@@ -213,8 +224,7 @@ FROM (VALUES
 ) AS v(code, label, val, gloss, ord)
 JOIN question q ON q.code = v.code;
 
--- the genre options mirror the genre table, so the question cannot offer
--- a style the catalogue knows nothing about.
+-- the genre options mirror the genre table, so the question cannot offer a style the catalogue knows nothing about.
 INSERT INTO option (question_id, label, option_value, glossary_text, sort_order)
 SELECT q.question_id, ge.name, ge.code, ge.description,
        ROW_NUMBER() OVER (ORDER BY ge.genre_id)
