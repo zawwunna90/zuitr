@@ -194,7 +194,6 @@ FROM (VALUES
 ) AS v(model, k, val)
 JOIN guitar g ON g.model = v.model;
 
-
 -- the three questions user story 1 needs
 
 INSERT INTO question (code, question_text, help_text, requires_ownership,
@@ -240,7 +239,9 @@ SELECT o.option_id, a.attribute_id, v.target, v.weight, v.order, v.reason, v.dis
 FROM (VALUES
     ('metal', 'pickup_output', 'high', 30, 1, 'High-output pickups keep individual notes defined under heavy distortion, where lower-output pickups turn muddy.', FALSE),
     ('metal', 'pickup_type', 'humbucker', 20, 2, 'Humbuckers cancel the mains hum that single coils amplify at high gain.', FALSE),
-    ('metal', 'body_material', 'mahogany', 10, 3, 'Mahogany is often said to add low-end warmth. The evidence that body wood affects the tone of a solid-body electric is contested, so this counts for very little here.', TRUE),
+    ('metal', 'bridge_type', 'fixed', 15, 3, 'A fixed bridge holds its tuning through palm-muted riffing and fast picking.', FALSE),
+    ('metal', 'fret_count', '24', 10, 4, 'Twenty-four frets give two full octaves, which metal lead playing often reaches for.', FALSE),
+    ('metal', 'body_material', 'mahogany', 5, 5, 'Mahogany is often said to add low-end warmth. The evidence that body wood affects the tone of a solid-body electric is contested, so this counts for very little here.', TRUE),
 ) AS v(genre, attr, target, weight, reason, disputed)
 JOIN question q ON q.code = 'S3',
 JOIN option o ON o.question_id = q.question_id AND o.option_value = v.genre,
