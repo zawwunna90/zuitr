@@ -166,15 +166,17 @@ JOIN genre ge  ON ge.code = v.genre_code;
 -- the attributes a recommendation can be justified by 
 -- keeping vocalbulary in table instead of hard-coded the names so it doesn't need to change the code when new line added.
 
-INSERT INTO attribute (code, lable, data_type, applied_to) VALUES
-
-('pickup_output',  'Pickup output',  'text',    'guitar'),
-('pickup_type',    'Pickup type',    'text',    'guitar'),
-('pickup_active',  'Active pickups', 'boolean', 'guitar'),
-('bridge_type',    'Bridge type',    'text',    'guitar'),
-('neck_joint',     'Neck joint',     'text',    'guitar'),
-('body_type',      'Body type',      'text',    'guitar'),
-('body_material',  'Body wood',      'text',    'guitar');
+INSERT INTO attribute (code, label, data_type, applied_to) 
+VALUES
+    ('pickup_output',  'Pickup output',  'text',    'guitar'),
+    ('pickup_type',    'Pickup type',    'text',    'guitar'),
+    ('pickup_active',  'Active pickups', 'boolean', 'guitar'),
+    ('bridge_type',    'Bridge type',    'text',    'guitar'),
+    ('neck_joint',     'Neck joint',     'text',    'guitar'),
+    ('body_type',      'Body type',      'text',    'guitar'),
+    ('body_material',  'Body wood',      'text',    'guitar'),
+    ('fret_count',     'Fret count',     'number',  'guitar')
+    ('neck_scale_length_inches', 'Scale length', 'number', 'guitar');
 
 -- extra specs worth keeping but never filtered on
 
