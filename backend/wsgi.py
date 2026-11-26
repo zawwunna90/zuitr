@@ -1,10 +1,9 @@
-"""Entry point for running the API.
+# Entry point for running the API.
 
-    cd backend
-    python3 wsgi.py
+#    cd backend
+#    python3 wsgi.py
 
-Reads the database settings from .env through zuitr.config.
-"""
+# Reads the database settings from .env through zuitr.config.
 
 from __future__ import annotations
 

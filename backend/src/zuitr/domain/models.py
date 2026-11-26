@@ -24,9 +24,6 @@ class Guitar:
     body_shape: str
     pickup_layout: str
     pickup_output: str   # low, medium, high
-    pickup_type: Optional[str] = None     # single_coil, humbucker, p90, mixed
-    body_type: Optional[str] = None       # solid, semi_hollow
-    body_material: Optional[str] = None   
     bridge_type: str
     neck_joint: str
     fret_count: int
@@ -34,6 +31,9 @@ class Guitar:
     image_url: Optional[str] = None
     source_url: Optional[str] = None
     spec_checked_at: Optional[date] = None
+    pickup_type: Optional[str] = None     # single_coil, humbucker, p90, mixed
+    body_type: Optional[str] = None       # solid, semi_hollow
+    body_material: Optional[str] = None   
 
     @property
     def name(self) -> str:
@@ -53,7 +53,6 @@ class Offer:
     product_url: str = ""
     in_stock: bool = True
     price_checked_at: Optional[date] = None
-
 
 
 # dataclass for candidate - a guitar paired with the offer being considered for this buyer.
