@@ -1,9 +1,5 @@
-"""An in-memory CatalogueRepository, for tests that need no database.
-
-Because the engine depends on the interface rather than on psycopg, this
-class is a complete substitute: tests using it exercise the real engine
-code, not a simplified copy of it.
-"""
+# In memory catalouge repository, for test which don't need the database.
+# because engine depends on the interface instead of psycopg, and this class is a completely substituteable
 
 from __future__ import annotations
 
@@ -15,10 +11,14 @@ from zuitr.repository.base import CatalogueRepository
 
 
 class InMemoryCatalogueRepository(CatalogueRepository):
-    def __init__(self, candidates: List[Candidate] | None = None) -> None:
+    def __init__(self, 
+        candidates: List[Candidate] | None = None, 
+        factors: Dict[str, List[Factor]] | None = None,
+        ) -> None:
         self._candidates = list(
             SAMPLE_CATALOGUE if candidates is None else candidates
         )
+        self._factors = factors or {}
 
     def candidates_for_country(self, country_code: str) -> List[Candidate]:
         return [
@@ -31,3 +31,9 @@ class InMemoryCatalogueRepository(CatalogueRepository):
         for candidate in self._candidates:
             codes.update(candidate.genre_fit)
         return sorted(codes)
+
+    def factors_for_genre(self, genres: List[str]) -> Dict[str, List[Factor]]:
+        return {
+            g.sorted (self._factor.get(g. []), key=lambda f: f.rank)
+            for g in genres
+        } # dict comparison  
