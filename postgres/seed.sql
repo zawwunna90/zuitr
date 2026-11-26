@@ -196,19 +196,14 @@ JOIN guitar g ON g.model = v.model;
 
 -- the three questions user story 1 needs
 
-INSERT INTO question (code, question_text, help_text, requires_ownership,
-                      input_type, sort_order) VALUES
-    ('S1', 'Which hand do you play with?',
-     'The neck is built one way round. A left-handed player cannot use a right-handed guitar.',
-     FALSE, 'select', 1),
-    ('S2', 'What is the most you want to spend?',
-     'We only show guitars at or below this, including the shop price in your country.',
-     FALSE, 'number', 2),
-    ('S3', 'What do you mostly want to play?',
-     'Pick as many as you like. This decides which guitars come top, not which are shown.',
-     FALSE, 'multi_select', 3);
+INSERT INTO question (code, question_text, help_text, requires_ownership, input_type, sort_order) 
+VALUES
+    ('S1', 'Which hand do you play with?', 'The neck is built one way round. A left-handed player cannot use a right-handed guitar.', FALSE, 'select', 1),
+    ('S2', 'What is the most you want to spend?', 'We only show guitars at or below this, including the shop price in your country.', FALSE, 'number', 2),
+    ('S3', 'What do you mostly want to play?', 'Pick as many as you like. This decides which guitars come top, not which are shown.', FALSE, 'multi_select', 3);
 
 -- all three are asked at every explanation depth: they are the minimum needed to produce a shortlist at all.
+
 INSERT INTO question_depth (question_id, depth)
 SELECT q.question_id, d.depth
 FROM question q
@@ -218,14 +213,13 @@ WHERE q.code IN ('S1','S2','S3');
 INSERT INTO option (question_id, label, option_value, glossary_text, sort_order)
 SELECT q.question_id, v.label, v.val, v.gloss, v.ord
 FROM (VALUES
-    ('S1', 'Right-handed', 'right',
-     'You fret with your left hand and strum with your right.', 1),
-    ('S1', 'Left-handed',  'left',
-     'You fret with your right hand and strum with your left.', 2)
+    ('S1', 'Right-handed', 'right', 'You fret with your left hand and strum with your right.', 1),
+    ('S1', 'Left-handed',  'left', 'You fret with your right hand and strum with your left.', 2)
 ) AS v(code, label, val, gloss, ord)
 JOIN question q ON q.code = v.code;
 
 -- the genre options mirror the genre table, so the question cannot offer a style the catalogue knows nothing about.
+
 INSERT INTO option (question_id, label, option_value, glossary_text, sort_order)
 SELECT q.question_id, ge.name, ge.code, ge.description,
        ROW_NUMBER() OVER (ORDER BY ge.genre_id)
