@@ -1,18 +1,9 @@
-"""The interface the engine reads the catalogue through.
+# The interface that the engine reads the catalogue through. The engine never import psycopg and not see database.
+# It is handed the thing that satisfy this interface and calls this methods on it.
+# So the same engine runs against PSQL in application. And against an in-memory list in the tests.
 
-The engine never imports psycopg and never sees SQL. It is handed
-something that satisfies this interface and calls methods on it, so the
-same engine runs against PostgreSQL in the application and against an
-in-memory list in the tests.
-
-That inversion is the reason the 30 filter tests need no database: the
-dependency points from the concrete implementation towards this
-abstraction, not the other way round.
-
-In Java this would be an interface; ``ABC`` with ``@abstractmethod`` is
-Python's nearest equivalent -- instantiating a subclass that has not
-implemented every abstract method raises TypeError.
-"""
+# the 30 filter tests do not need database by the reason of that inversion, the dependency point from the implementation toward this
+# abstraction method. not other way around. 
 
 from __future__ import annotations
 
@@ -45,4 +36,17 @@ class CatalogueRepository(ABC):
 
         The questionnaire reads its options from here, so it cannot offer
         a style no guitar has been rated for.
+        """
+
+    @abstractmethod
+    def factors_for_genre(self, genres: List[str]) -> Dict[str, List[Factor]]:
+        """The scoring factors for each genre the buyer chose.
+
+        The engine reads this to know which rules to apply when scoring a
+        candidate's genre fit.
+
+        The genres are the keys, the factors are the values.
+
+        Asked for once per recommendation, not once per guitar: the factors
+        depend on what the buyer plays, not on which guitar is being scored.
         """

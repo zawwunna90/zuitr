@@ -7,10 +7,10 @@ code, not a simplified copy of it.
 
 from __future__ import annotations
 
-from typing import List
+from typing import List, Dict
 
 from fake_catalogue import SAMPLE_CATALOGUE
-from zuitr.domain.models import Candidate
+from zuitr.domain.models import Candidate, Factor
 from zuitr.repository.base import CatalogueRepository
 
 
