@@ -24,6 +24,7 @@ class Guitar:
     body_shape: str
     pickup_layout: str
     pickup_output: str   # low, medium, high
+    pickup_active: bool
     bridge_type: str
     neck_joint: str
     fret_count: int

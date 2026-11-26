@@ -39,7 +39,7 @@ def engine_for(catalogue, size=3):
     return RecommendationEngine(InMemoryCatalogueRepository(catalogue), shortlist_size=size)
 
 
-# --- the story 1 acceptance case -------------------------------------
+#  the story 1 acceptance case 
 
 # test case 52,
 def test_a_metal_buyer_with_500_euro_gets_the_right_three(catalogue, limits, metal):
@@ -81,7 +81,7 @@ def test_changing_the_genre_changes_the_order(catalogue, limits):
     assert blues.shortlist[0].candidate.guitar.model == "CV 60s Strat"
 
 
-# --- every answer carries its reasons --------------------------------
+#  every answer carries its reasons 
 # test case 58,
 def test_every_recommendation_explains_itself(catalogue, limits, metal):
     result = engine_for(catalogue).recommend(limits, metal)
@@ -90,7 +90,7 @@ def test_every_recommendation_explains_itself(catalogue, limits, metal):
         assert all(r.text for r in scored.reasons)
 
 
-# --- counts and timing -----------------------------------------------
+#  counts and timing
 # test case 59,
 def test_the_run_records_how_much_of_the_catalogue_survived(catalogue, limits, metal):
     result = engine_for(catalogue).recommend(limits, metal)
@@ -109,7 +109,7 @@ def test_the_shortlist_is_capped_at_the_requested_size(catalogue, limits):
     assert len(result.shortlist) == 2
 
 
-# --- the empty and thin cases (UC-1) ---------------------------------
+# the empty and thin cases (UC-1)
 # test case 62,
 def test_a_budget_nothing_meets_falls_back_to_near_misses(catalogue, metal):
     broke = BuyerLimits(budget_max=100.0, handedness="right", country_code="IE")

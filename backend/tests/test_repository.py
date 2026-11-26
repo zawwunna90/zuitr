@@ -8,12 +8,12 @@ from fake_catalogue import candidate
 from fake_repository import InMemoryCatalogueRepository
 from zuitr.repository.base import CatalogueRepository
 
-# test case 87,
+# test case 103,
 def test_the_fake_satisfies_the_interface():
     """Instantiating an ABC subclass with a missing method raises TypeError."""
     assert isinstance(InMemoryCatalogueRepository(), CatalogueRepository)
 
-# test case 88,
+# test case 104,
 def test_only_offers_in_the_asked_country_come_back():
     repo = InMemoryCatalogueRepository([
         candidate(country="IE", model="Irish"),
@@ -21,17 +21,17 @@ def test_only_offers_in_the_asked_country_come_back():
     ])
     assert [c.guitar.model for c in repo.candidates_for_country("IE")] == ["Irish"]
 
-# test case 89,
+# test case 105,
 def test_the_country_argument_is_not_case_sensitive():
     repo = InMemoryCatalogueRepository([candidate(country="IE", model="Irish")])
     assert len(repo.candidates_for_country("ie")) == 1
 
-# test case 90,
+# test case 106,
 def test_a_country_with_no_offers_gives_an_empty_list():
     repo = InMemoryCatalogueRepository([candidate(country="IE")])
     assert repo.candidates_for_country("FR") == []
 
-# test case 91,
+# test case 107,
 def test_genre_codes_are_collected_from_the_catalogue():
     repo = InMemoryCatalogueRepository([
         candidate(genre_fit={"metal": 90, "rock": 60}),
@@ -41,7 +41,7 @@ def test_genre_codes_are_collected_from_the_catalogue():
 
 ### User Story 2, three test cases for option factor
 
-# test case , factors come back in the order the panel shows them
+# test case 126, factors come back in the order the panel shows them
 def test_factors_for_a_genre_come_back_in_rank_order():
     repo = InMemoryCatalogueRepository([], factors={"metal": [
         Factor("fret_count", "24", 10, 2, "Two full octaves."),
@@ -51,13 +51,13 @@ def test_factors_for_a_genre_come_back_in_rank_order():
     assert ranks == [1, 2]
 
 
-# test case , a genre with no factors is an empty list, not a missing key
+# test case 127, a genre with no factors is an empty list, not a missing key
 def test_a_genre_with_no_factors_gives_an_empty_list():
     repo = InMemoryCatalogueRepository([], factors={})
     assert repo.factors_for_genres(["jazz"]) == {"jazz": []}
 
 
-# test case , asking for two genres returns both
+# test case 128, asking for two genres returns both
 def test_every_requested_genre_appears_as_a_key():
     repo = InMemoryCatalogueRepository([], factors={
         "metal": [Factor("pickup_output", "high", 30, 1, "x")],

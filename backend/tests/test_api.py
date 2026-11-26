@@ -43,7 +43,7 @@ def post(client, **overrides):
     return client.post("/api/recommendations", json=body)
 
 
-# --- the happy path --------------------------------------------------
+#  the happy path 
 # test case 67,
 def test_health_reports_ok(client):
     assert client.get("/api/health").get_json() == {"status": "ok"}
@@ -84,7 +84,7 @@ def test_an_impossible_budget_returns_near_misses_not_an_error(client):
     assert body["shortfall_reason"]
 
 
-# --- validation (NFR-7) ----------------------------------------------
+#  validation (NFR-7)
 # test case 74,
 def test_a_body_that_is_not_an_object_is_rejected(client):
     assert client.post("/api/recommendations", json=[1, 2, 3]).status_code == 400
@@ -99,52 +99,52 @@ def test_a_missing_budget_is_rejected(client):
     assert response.status_code == 400
     assert "budget_max" in response.get_json()["error"]
 
-# test case 77,
+# test case 77, 78, 79, 80, 81, 82,
 @pytest.mark.parametrize("bad", [0, -100, "lots", None, True, 10**9])
 def test_a_budget_that_is_not_a_sensible_number_is_rejected(client, bad):
     assert post(client, budget_max=bad).status_code == 400
 
-# test case 78,
+# test case 83, 84, 85, 86,
 @pytest.mark.parametrize("bad", ["", "both", "sideways", 7])
 def test_an_invalid_handedness_is_rejected(client, bad):
     assert post(client, handedness=bad).status_code == 400
 
-# test case 79,
+# test case 87, 88, 89, 90,
 @pytest.mark.parametrize("bad", ["IRL", "I", "12", ""])
 def test_an_invalid_country_code_is_rejected(client, bad):
     assert post(client, country_code=bad).status_code == 400
 
-# test case 80,
+# test case 91, 92, 93, 94, 95, 96,
 @pytest.mark.parametrize("bad", [0, 3, 99, "six", 6.5, True])
 def test_an_invalid_string_count_is_rejected(client, bad):
     assert post(client, string_count=bad).status_code == 400
 
-# test case 81,
+# test case 97,
 def test_an_unknown_tuning_is_rejected(client):
     assert post(client, tuning="open_g").status_code == 400
 
-# test case 82,
+# test case 98,
 def test_a_genre_the_catalogue_does_not_know_is_rejected(client):
     response = post(client, genres=["polka"])
     assert response.status_code == 400
     assert "polka" in response.get_json()["error"]
 
-# test case 83,
+# test case 99,
 def test_genres_must_be_a_list(client):
     assert post(client, genres="metal").status_code == 400
 
-# test case 84,
+# test case 100,
 def test_no_genre_at_all_is_allowed(client):
     """The buyer may skip the question; everything is then neutral."""
     assert post(client, genres=[]).status_code == 200
 
 
-# --- input is normalised, not trusted --------------------------------
-# test case 85,
+# input is normalised, not trusted 
+# test case 101,
 def test_handedness_and_country_are_case_insensitive(client):
     assert post(client, handedness="RIGHT", country_code="ie").status_code == 200
 
-# test case 86,
+# test case 102,
 def test_sql_in_a_field_is_rejected_by_validation_not_sent_onward(client):
     response = post(client, country_code="IE'; DROP TABLE guitar; --")
     assert response.status_code == 400
