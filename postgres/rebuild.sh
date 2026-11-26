@@ -1,15 +1,15 @@
 #!/usr/bin/env bash
-#
+
 # Drop the database and build it again from scratch.
-#
+
 #     ./postgres/rebuild.sh
-#
+
 # schema.sql is all CREATE TABLE, so re-running it over an existing
 # database changes nothing -- every statement fails with "already exists"
 # and the old column definitions survive. While the project has no data
 # worth keeping, dropping and rebuilding is the honest way to apply a
 # schema change. Once there is data, this is replaced by migrations.
-#
+
 # The role lives in the cluster, not the database, so it survives the
 # drop; only the per-database grants have to be reapplied.
 

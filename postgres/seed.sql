@@ -241,7 +241,11 @@ FROM (VALUES
     ('metal', 'pickup_type', 'humbucker', 20, 2, 'Humbuckers cancel the mains hum that single coils amplify at high gain.', FALSE),
     ('metal', 'bridge_type', 'fixed', 15, 3, 'A fixed bridge holds its tuning through palm-muted riffing and fast picking.', FALSE),
     ('metal', 'fret_count', '24', 10, 4, 'Twenty-four frets give two full octaves, which metal lead playing often reaches for.', FALSE),
-    ('metal', 'body_material', 'mahogany', 5, 5, 'Mahogany is often said to add low-end warmth. The evidence that body wood affects the tone of a solid-body electric is contested, so this counts for very little here.', TRUE)
+    ('metal', 'body_material', 'mahogany', 5, 5, 'Mahogany is often said to add low-end warmth. The evidence that body wood affects the tone of a solid-body electric is contested, so this counts for very little here.', TRUE),
+    ('blues', 'pickup_output', 'low', 25, 1, 'Lower-output pickups respond to how hard you pick, which is where blues dynamics come from.', FALSE),
+    ('blues', 'pickup_type', 'single_coil', 20, 2, 'Single coils give the bright, glassy clean tone blues players reach for before adding any drive.', FALSE),
+    ('blues', 'bridge_type',   'vintage_trem', 10, 3, 'A vintage-style tremolo lets you add gentle vibrato to a held note.', FALSE),
+    ('blues', 'body_material', 'alder', 5, 4, 'Alder is traditionally linked to a balanced, bright tone. As with every body wood in a solid-body electric, the evidence is contested.', TRUE)
 ) AS v(genre, attr, target, weight, ord, reason, disputed)
 JOIN question q ON q.code = 'S3'
 JOIN option o ON o.question_id = q.question_id AND o.option_value = v.genre
