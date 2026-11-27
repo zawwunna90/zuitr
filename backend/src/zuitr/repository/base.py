@@ -10,7 +10,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 from typing import List
 
-from ..domain.models import Candidate
+from ..domain.models import Candidate, Factor
 
 
 class CatalogueRepository(ABC):
@@ -39,7 +39,7 @@ class CatalogueRepository(ABC):
         """
 
     @abstractmethod
-    def factors_for_genre(self, genres: List[str]) -> Dict[str, List[Factor]]:
+    def factors_for_genres(self, genres: List[str]) -> Dict[str, List[Factor]]:
         """The scoring factors for each genre the buyer chose.
 
         The engine reads this to know which rules to apply when scoring a
@@ -50,3 +50,4 @@ class CatalogueRepository(ABC):
         Asked for once per recommendation, not once per guitar: the factors
         depend on what the buyer plays, not on which guitar is being scored.
         """
+        

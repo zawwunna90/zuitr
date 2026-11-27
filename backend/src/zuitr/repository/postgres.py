@@ -9,13 +9,13 @@ that matches nothing, not as a second statement.
 
 from __future__ import annotations
 
-from typing import List
+from typing import Dict, List
 
 import psycopg
 from psycopg.rows import dict_row
 
 from ..config import DatabaseConfig
-from ..domain.models import Candidate, Guitar, Offer
+from ..domain.models import Candidate, Factor, Guitar, Offer
 from .base import CatalogueRepository
 
 # Two queries rather than one: joining guitar_genre here would repeat
@@ -46,6 +46,21 @@ _GENRE_FIT_SQL = """
 
 _GENRE_CODES_SQL = "SELECT code FROM genre ORDER BY genre_id"
 
+# Factors for the genres the buyer chose
+_FACTORS_SQL = """
+    SELECT o.option_value AS genre,
+           a.code         AS attribute,
+           a.data_type,
+           f.target_value, f.weight, f.rank, f.explanation, f.is_disputed
+    FROM option_factor f
+    JOIN option    o ON o.option_id    = f.option_id
+    JOIN question  q ON q.question_id  = o.question_id
+    JOIN attribute a ON a.attribute_id = f.attribute_id
+    WHERE q.code = 'S3'
+      AND o.option_value = ANY(%(genres)s)
+    ORDER BY o.option_value, f.rank
+"""
+
 
 class PostgresCatalogueRepository(CatalogueRepository):
     """Reads the catalogue over a psycopg connection."""
@@ -75,6 +90,28 @@ class PostgresCatalogueRepository(CatalogueRepository):
         with self._connect() as conn, conn.cursor() as cur:
             cur.execute(_GENRE_CODES_SQL)
             return [row["code"] for row in cur.fetchall()]
+
+# Every requested genre starts with an empty list, so a genre that
+# has no rows in the database still appears as a key. 
+    def factors_for_genres(self, genres: List[str]) -> Dict[str, List[Factor]]:
+
+        result: Dict[str, List[Factor]] = {g: [] for g in genres}
+        if not genres:
+            return result
+
+        with self._connect() as conn, conn.cursor() as cur:
+            cur.execute(_FACTORS_SQL, {"genres": list(genres)})
+            for row in cur.fetchall():
+                result[row["genre"]].append(Factor(
+                    attribute=row["attribute"],
+                    target_value=row["target_value"],
+                    weight=row["weight"],
+                    rank=row["rank"],
+                    explanation=row["explanation"] or "",
+                    is_disputed=row["is_disputed"],
+                    data_type=row["data_type"],
+                ))
+        return result
 
     @staticmethod
     def _to_candidate(row: dict, genre_fit: dict) -> Candidate:

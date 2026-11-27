@@ -32,8 +32,8 @@ class InMemoryCatalogueRepository(CatalogueRepository):
             codes.update(candidate.genre_fit)
         return sorted(codes)
 
-    def factors_for_genre(self, genres: List[str]) -> Dict[str, List[Factor]]:
+    def factors_for_genres(self, genres: List[str]) -> Dict[str, List[Factor]]:
         return {
-            g.sorted (self._factor.get(g. []), key=lambda f: f.rank)
+            g: sorted(self._factors.get(g, []), key=lambda f: f.rank)
             for g in genres
         } # dict comparison  

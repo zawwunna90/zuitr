@@ -7,6 +7,7 @@ from __future__ import annotations
 from fake_catalogue import candidate
 from fake_repository import InMemoryCatalogueRepository
 from zuitr.repository.base import CatalogueRepository
+from zuitr.domain.models import Factor
 
 # test case 103,
 def test_the_fake_satisfies_the_interface():
