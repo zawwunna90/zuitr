@@ -1,4 +1,4 @@
-# Environment and secrets -- never commit these
+# Environment and secrets
 .env
 .env.*
 !.env.example
@@ -30,3 +30,9 @@ npm-debug.log*
 
 # Vite cache
 frontend/.vite/
+
+# Terraform
+*.tfvars
+*.tfstate
+*.tfstate.*
+.terraform/
