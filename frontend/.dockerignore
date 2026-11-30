@@ -1,0 +1,4 @@
+# docker ignore 
+.env
+node_modules
+dist
