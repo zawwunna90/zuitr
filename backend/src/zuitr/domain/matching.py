@@ -1,4 +1,6 @@
 from __future__ import annotations
+from .models import Factor, Guitar
+
 
 ATTRIBUTE_MAPPING = {
     "neck_scale_length_inches": "scale_length_in"
@@ -6,7 +8,7 @@ ATTRIBUTE_MAPPING = {
 
 def factor_matches(guitar: Guitar, factor: Factor) -> bool:
     """
-    This function decides whether a guitar's earn a factor points
+    Decide whether a guitar earns a factor's points.
     """
 
     name = ATTRIBUTE_MAPPING.get(
@@ -16,6 +18,7 @@ def factor_matches(guitar: Guitar, factor: Factor) -> bool:
 
     value = getattr(guitar, name, None)
 
+    # Unpublished data never earns points: a guitar should not score for a property nobody can confirm it has.
     if value is None:
         return False
 
