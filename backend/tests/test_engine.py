@@ -39,7 +39,7 @@ def engine_for(catalogue, size=3):
     return RecommendationEngine(InMemoryCatalogueRepository(catalogue), shortlist_size=size)
 
 
-#  the story 1 acceptance case 
+#  the story 1 acceptance case
 
 # test case 52,
 def test_a_metal_buyer_with_500_euro_gets_the_right_three(catalogue, limits, metal):
