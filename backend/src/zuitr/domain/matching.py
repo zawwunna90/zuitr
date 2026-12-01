@@ -10,11 +10,20 @@ def factor_matches(guitar: Guitar, factor: Factor) -> bool:
     """
 
     name = ATTRIBUTE_MAPPING.get(
-        factor.attribute_code,
-        factor.attribute_code
+        factor.attribute,
+        factor.attribute
     )
 
     value = getattr(guitar, name, None)
 
     if value is None:
         return False
+
+    if factor.data_type == "number":
+        return float(value) == float(factor.target_value)
+
+    elif factor.data_type == "boolean":
+        return value == (factor.target_value.lower() == "true")
+
+    else:
+        return str(value) == factor.target_value
