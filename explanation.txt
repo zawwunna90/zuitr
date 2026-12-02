@@ -1,0 +1,53 @@
+zuitr/
+├── README.md                  what the project is, how to set it up, how to run tests
+├── requirements.txt           Python libraries: Flask, psycopg, pytest, python-dotenv
+├── .env.example               template for database login details (real .env is never committed)
+├── .gitignore                 keeps .env, caches and node_modules out of git
+│
+├── postgres/                  ── THE DATABASE ──
+│   ├── bootstrap.sql          run once: creates the database and the app's user
+│   ├── schema.sql             the 23 tables, keys and CHECK rules  (355 lines)
+│   ├── seed.sql               the data: 7 guitars, prices, genres, questions, attributes, reason rows  (245 lines)
+│   └── rebuild.sh             drops and rebuilds the database in one command
+│
+├── backend/                   ── THE SERVER (Python) ──
+│   ├── wsgi.py                starts the Flask app, connected to PostgreSQL
+│   ├── pytest.ini             tells pytest where the code and tests are
+│   │
+│   ├── src/zuitr/
+│   │   ├── config.py          reads database settings from .env
+│   │   │
+│   │   ├── domain/            ── BUSINESS RULES: no web code, no database code ──
+│   │   │   ├── models.py      the data shapes: Guitar, Offer, Candidate, BuyerLimits, BuyerPreferences, Factor
+│   │   │   ├── filters.py  ★  the 5 hard limits, plus near misses
+│   │   │   ├── scoring.py  ★  score = 0.7 × genre + 0.3 × budget, and the reason sentences
+│   │   │   └── engine.py   ★  runs it all: fetch → filter → score → top 3 → near misses
+│   │   │
+│   │   ├── repository/        ── HOW THE RULES GET DATA ──
+│   │   │   ├── base.py     ★  the interface: 3 methods, no code inside
+│   │   │   └── postgres.py    the real version: SQL queries, all parameterised
+│   │   │
+│   │   └── api/               ── THE WEB LAYER ──
+│   │       ├── routes.py      GET /api/genres and POST /api/recommendations
+│   │       └── schemas.py  ★  checks every input; turns results into JSON
+│   │
+│   └── tests/                 ── 116 test functions, 132 test cases ──
+│       ├── fake_catalogue.py          ready-made test guitars, so each test only sets what it needs
+│       ├── fake_repository.py         the in-memory version of the interface
+│       ├── test_filters.py            the 5 hard limits (unit)
+│       ├── test_scoring.py            the maths and the reason sentences (unit)
+│       ├── test_repository.py         the interface, using the fake (unit)
+│       ├── test_engine.py             the whole engine, no database (component)
+│       ├── test_api.py                HTTP status codes and input checks (API)
+│       ├── test_repository_postgres.py  real SQL on the real database, incl. the injection test (integration)
+│       └── test_story_one_acceptance.py user story 1, end to end  (acceptance)
+│
+└── frontend/                  ── THE PAGE (React) ──
+    ├── index.html             the single HTML page the app loads into
+    ├── package.json           JavaScript libraries: React, Vite
+    ├── vite.config.js         dev server, and forwards /api to Flask
+    └── src/
+        ├── main.jsx           starts React
+        ├── App.jsx            the questionnaire and the results (236 lines)
+        ├── api.js             the only file that knows the server's address
+        └── styles.css         layout, colours, dark mode, phone width
