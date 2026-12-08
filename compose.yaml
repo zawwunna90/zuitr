@@ -8,6 +8,10 @@ services:
       POSTGRES_DB: app
     volumes:
       - pgdata:/var/lib/postgresql/data
+
+      # run at start
+      - ./postgres/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./postgres/seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro      
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U app -d app"]
       interval: 5s
@@ -15,9 +19,16 @@ services:
     restart: unless-stopped
 
   backend:
-    build: ./backend
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
     environment:
-      DATABASE_URL: postgresql://app:${DB_PASSWORD}@db:5432/app
+    # for config file
+      ZUITR_DB_HOST: db
+      ZUITR_DB_PORT: "5432"
+      ZUITR_DB_NAME: app
+      ZUITR_DB_USER: app
+      ZUITR_DB_PASSWORD: ${DB_PASSWORD}      
     depends_on:
       db:
         condition: service_healthy
@@ -33,3 +44,4 @@ services:
 
 volumes:
   pgdata:
+
