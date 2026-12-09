@@ -22,3 +22,11 @@ variable "github_token" {
   default     = ""
   description = ""
 }
+
+variable "repo_url" {
+  type = string
+  validation {
+    condition     = startswith(var.repo_url, "https://")
+    error_message = "Use the HTTPS address"
+  }
+}
