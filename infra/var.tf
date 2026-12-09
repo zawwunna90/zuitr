@@ -10,3 +10,15 @@ variable "db_password" {
     error_message = "Use at least 12 letters and digits."
   }
 }
+
+variable "repo_branch" {
+  type        = string
+  description = ""
+}
+
+variable "github_token" {
+  type        = string
+  sensitive   = true
+  default     = ""
+  description = ""
+}
