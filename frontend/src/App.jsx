@@ -98,11 +98,78 @@ export default function App() {
       <div className="layout">
         <aside className="panel">
           <form onSubmit={onSubmit}>
-            {
-              /* 
-              for 3 blocks <field set>
-              */
-          }
+            
+          <fieldset>
+              <legend>Which hand do you play with?</legend>
+              <p className="help">
+                The neck is built one way round. A left-handed player cannot use a
+                right-handed guitar.
+              </p>
+              <div className="options">
+                {HANDEDNESS.map((option) => (
+                  <label
+                    key={option.value}
+                    className={handedness === option.value ? 'option chosen' : 'option'}
+                  >
+                    <input
+                      type="radio"
+                      name="handedness"
+                      value={option.value}
+                      checked={handedness === option.value}
+                      onChange={() => setHandedness(option.value)}
+                    />
+                    <span className="option-label">{option.label}</span>
+                    <span className="option-gloss">{option.gloss}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>What is the most you want to spend?</legend>
+              <p className="help">
+                We only show guitars at or below this, at the shop price in your country.
+              </p>
+              <div className="budget">
+                <input
+                  id="budget"
+                  type="range"
+                  min="100"
+                  max="2000"
+                  step="10"
+                  value={budget}
+                  onChange={(e) => setBudget(e.target.value)}
+                />
+                <output>{money(budget)}</output>
+              </div>
+            </fieldset>
+
+            <fieldset>
+              <legend>What do you mostly want to play?</legend>
+              <p className="help">
+                Pick as many as you like. This decides which guitars come top, not
+                which ones are shown.
+              </p>
+              <div className="options">
+                {genres.map((code) => {
+                  const [label, gloss] = GENRE_LABELS[code] ?? [code, '']
+                  return (
+                    <label
+                      key={code}
+                      className={chosen.includes(code) ? 'option chosen' : 'option'}
+                    >
+                      <input
+                        type="checkbox"
+                        checked={chosen.includes(code)}
+                        onChange={() => toggleGenre(code)}
+                      />
+                      <span className="option-label">{label}</span>
+                      <span className="option-gloss">{gloss}</span>
+                    </label>
+                  )
+                })}
+              </div>
+            </fieldset>
 
             <button type="submit" disabled={loading}>
               {loading ? 'Looking…' : 'Show me guitars'}
