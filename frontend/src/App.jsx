@@ -182,6 +182,11 @@ function EmptyState() {
   return (
     <div className="empty">
       <h2>Your shortlist will appear here</h2>
+
+      <p>
+        Answer the three questions on the left and press <strong>Show me guitars</strong>.
+      </p>
+
     </div>
   )
 }
