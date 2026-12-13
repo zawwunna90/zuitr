@@ -36,7 +36,7 @@ body {
 }
 
 /* main */
-main { max-width: 680px; margin: 0 auto; padding: 48px 16px 96px; }
+main { max-width: 1200px; margin: 0 auto; padding: 40px 24px 96px; }
 
 
 /* header */
@@ -143,10 +143,16 @@ button:disabled {
   background: var(--accent-soft);
 }
 
+/*
 .results { 
   margin-top: 48px; 
   border-top: 1px solid var(--line); 
   padding-top: 32px; 
+}
+*/
+
+.results {
+  margin: 0px;
 }
 
 .results h2 { 
@@ -233,6 +239,14 @@ button:disabled {
   color: var(--muted); font-size: 0.82rem;
 }
 
+/* for two column layout */
+.layout {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr);
+  gap: 40px;
+  align-items: start;
+}
+
 @media (max-width: 480px) {
   main { 
     padding-top: 32px; 
@@ -241,3 +255,4 @@ button:disabled {
     grid-template-columns: 1fr; 
   }
 }
+
