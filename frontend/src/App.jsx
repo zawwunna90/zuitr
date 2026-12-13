@@ -176,3 +176,12 @@ function Results({ result }) {
     </div>
   )
 }
+
+
+function EmptyState() {
+  return (
+    <div className="empty">
+      <h2>Your shortlist will appear here</h2>
+    </div>
+  )
+}
