@@ -100,7 +100,7 @@ export default function App() {
           <form onSubmit={onSubmit}>
             {
               /* 
-              for 3 attributes here 
+              for 3 blocks <field set>
               */
           }
 
@@ -125,7 +125,7 @@ function Results({ result }) {
   const { shortlist, near_misses: nearMisses, shortfall_reason: shortfall, stats } = result
 
   return (
-    <section className="results" aria-live="polite">
+    <div className="results">
       <h2>{shortlist.length > 0 ? 'What we would suggest' : 'Nothing matched everything'}</h2>
       {shortfall && <p className="shortfall">{shortfall}</p>}
 
@@ -173,6 +173,6 @@ function Results({ result }) {
         {' '}{stats.candidates_after_filters} matched your limits ·
         {' '}{stats.duration_ms} ms
       </p>
-    </section>
+    </div>
   )
 }
