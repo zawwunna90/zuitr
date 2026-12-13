@@ -36,6 +36,10 @@ const GENRE_LABELS = {
 
 }
 
+// date format changes 
+const formatDate = (iso) =>
+  new Date(iso).toLocaleDateString('en-IE', { day: 'numeric', month: 'short', year: 'numeric' })
+
 const money = (amount, currency = 'EUR') =>
   new Intl.NumberFormat('en-IE', {
     style: 'currency', currency, maximumFractionDigits: 0,
@@ -98,7 +102,7 @@ export default function App() {
       <div className="layout">
         <aside className="panel">
           <form onSubmit={onSubmit}>
-            
+
           <fieldset>
               <legend>Which hand do you play with?</legend>
               <p className="help">
@@ -204,7 +208,7 @@ function Results({ result }) {
             <p className="price">
               {money(guitar.price, guitar.currency)} at {guitar.retailer}
               {guitar.price_checked_at && (
-                <span className="checked"> · price checked {guitar.price_checked_at}</span>
+                <span className="checked"> · price checked {formatDate(guitar.price_checked_at)}</span>
               )}
             </p>
             <ul className="reasons">
