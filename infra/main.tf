@@ -28,6 +28,17 @@ resource "aws_security_group" "demo" {
   }
 }
 
+data "aws_ssm_parameter" "ubuntu" {
+  name = "/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
+}
+
+locals {
+  # With a token, put it into the clone address; without one, clone as-is.
+  clone_url = var.github_token == "" ? var.repo_url : replace(
+    var.repo_url, "https://", "https://x-access-token:${var.github_token}@"
+  )
+}
+
 resource "aws_instance" "demo" {
   ami                    = data.aws_ssm_parameter.ubuntu.value
   instance_type          = "t3.micro"
@@ -61,15 +72,16 @@ resource "aws_instance" "demo" {
     echo "DB_PASSWORD=${var.db_password}" > .env
     chmod 600 .env
     docker compose up -d --build
-}
 
-data "aws_ssm_parameter" "ubuntu" {
-  name = "/aws/service/canonical/ubuntu/server/24.04/stable/current/amd64/hvm/ebs-gp3/ami-id"
-}
+EOF
 
-locals {
-  # With a token, put it into the clone address; without one, clone as-is.
-  clone_url = var.github_token == "" ? var.repo_url : replace(
-    var.repo_url, "https://", "https://x-access-token:${var.github_token}@"
-  )
+  user_data_replace_on_change = true
+
+  lifecycle {
+    ignore_changes = [ami]
+
+  }
+
+  tags = { Name = "zuitr-demo" }
+
 }

@@ -1,6 +1,10 @@
-variable "repo_url" { type = string }
-variable "my_ip" { type = string } # e.g. "1.2.3.4/32"
-variable "public_key_path" { type = string } # e.g. "~/.ssh/id_ed25519.pub"
+variable "my_ip" { 
+    type = string
+
+} 
+variable "public_key_path" { 
+    type = string 
+}
 
 variable "db_password" {
   type      = string
