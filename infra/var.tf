@@ -1,9 +1,9 @@
-variable "my_ip" { 
-    type = string
+variable "my_ip" {
+  type = string
 
-} 
-variable "public_key_path" { 
-    type = string 
+}
+variable "public_key_path" {
+  type = string
 }
 
 variable "db_password" {
